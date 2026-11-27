@@ -7,7 +7,7 @@ import { Phone, Mail, MapPin, Send, Loader2, CheckCircle2, AlertCircle } from "l
 import { Reveal } from "../components/Reveal";
 import { CONTACT, COMPANIES } from "../lib/data";
 
-export const Contact = () => {
+export const Contact = ({ siteSettings, companies = COMPANIES, contact = CONTACT }) => {
   const [form, setForm] = useState({ name: "", email: "", phone: "", company: "", message: "", website: "" });
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState("idle"); // idle | success | error
@@ -78,7 +78,7 @@ export const Contact = () => {
                 <input data-testid="contact-phone" className={inputCls} placeholder="Phone" value={form.phone} onChange={set("phone")} />
                 <select data-testid="contact-company" className={inputCls} value={form.company} onChange={set("company")}>
                   <option value="">Area of interest</option>
-                  {COMPANIES.map((c) => <option key={c.slug} value={c.name}>{c.name}</option>)}
+                  {companies.map((c) => <option key={c.slug} value={c.name}>{c.name}</option>)}
                   <option value="General">General enquiry</option>
                 </select>
               </div>
@@ -103,8 +103,8 @@ export const Contact = () => {
           <Reveal delay={0.15} className="flex flex-col gap-6">
             <div className="grid sm:grid-cols-2 gap-4">
               {[
-                { Icon: Phone, label: "Call", val: CONTACT.phone, href: `tel:${CONTACT.phone}` },
-                { Icon: MapPin, label: "Visit", val: "Parramatta, NSW", href: CONTACT.mapUrl },
+                { Icon: Phone, label: "Call", val: contact.phone, href: `tel:${contact.phone}` },
+                { Icon: MapPin, label: "Visit", val: "Parramatta, NSW", href: contact.mapUrl },
               ].map(({ Icon, label, val, href }) => (
                 <a key={label} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noreferrer" : undefined} className="glass rounded-2xl p-5 hover:-translate-y-1 transition-transform block">
                   <Icon className="text-champagne mb-3" size={20} />
@@ -114,21 +114,21 @@ export const Contact = () => {
               ))}
             </div>
             <a
-              href={`mailto:${CONTACT.email}`}
+              href={`mailto:${contact.email}`}
               data-testid="contact-email-card"
               className="glass rounded-2xl p-5 hover:-translate-y-1 transition-transform flex items-center gap-4"
             >
               <Mail className="text-champagne shrink-0" size={20} />
               <div>
                 <div className="overline text-[0.6rem] mb-1">Email</div>
-                <div className="text-sm text-[#0A2540] whitespace-nowrap">{CONTACT.email}</div>
+                <div className="text-sm text-[#0A2540] whitespace-nowrap">{contact.email}</div>
               </div>
             </a>
             <div className="rounded-3xl overflow-hidden border border-[#D9E1EC] flex-1 min-h-[320px] glass p-2">
               <iframe
                 title="Kailash Group, Parramatta NSW"
                 data-testid="contact-map"
-                src={CONTACT.mapEmbed}
+                src={contact.mapEmbed}
                 className="w-full h-full min-h-[300px] rounded-2xl"
                 style={{ border: 0 }}
                 loading="lazy"

@@ -6,7 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 import { SERVICES } from "../lib/data";
 
-export const Services = () => {
+export const Services = ({ services = SERVICES }) => {
   const router = useRouter();
   return (
     <section id="services" data-testid="services-section" className="relative z-10 bg-white py-20 md:py-28">
@@ -20,8 +20,8 @@ export const Services = () => {
         </div>
 
         <div className="grid md:grid-cols-3 gap-6">
-          {SERVICES.map((s, i) => (
-            <Reveal key={s.title} delay={i * 0.12}>
+          {services.map((s, i) => (
+            <Reveal key={s.slug} delay={i * 0.12}>
               <Tilt
                 glareEnable
                 glareMaxOpacity={0.15}
@@ -34,7 +34,7 @@ export const Services = () => {
               >
                 <button
                   type="button"
-                  onClick={() => router.push(`/company/${s.slug}`)}
+                    onClick={() => router.push(`/company/${s.slug}`)}
                   data-testid={`service-card-${i}`}
                   className="group relative h-[460px] w-full rounded-2xl overflow-hidden border border-[#D9E1EC] bg-white text-left cursor-pointer"
                 >

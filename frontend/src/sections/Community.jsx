@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Reveal } from "../components/Reveal";
 import { COMMUNITY } from "../lib/data";
 
-export const Community = () => (
+export const Community = ({ community = COMMUNITY }) => (
   <section id="community" data-testid="community-section" className="relative z-10 bg-[#EEF2F7] py-20 md:py-28 overflow-hidden">
     <div className="max-w-[1400px] mx-auto px-6 sm:px-12">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-10">

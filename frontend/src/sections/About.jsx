@@ -1,9 +1,8 @@
-"use client";
+" use client";
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Reveal } from "../components/Reveal";
-import { TIMELINE, IMAGES } from "../lib/data";
 
 const chapters = [
   { n: "01", t: "A principled foundation", d: "Two decades of leadership under Amit Pall, built on integrity, trust and an unwavering commitment to clients." },
@@ -11,7 +10,7 @@ const chapters = [
   { n: "03", t: "Australian at heart", d: "Rooted in Parramatta, serving clients across Australia." },
 ];
 
-export const About = () => {
+export const About = ({ timeline, images }) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
@@ -23,7 +22,7 @@ export const About = () => {
           {/* Portrait with clipped frame + spotlight */}
           <Reveal className="relative order-2 lg:order-1">
             <div ref={ref} className="relative rounded-2xl overflow-hidden aspect-[4/5] border border-[#D9E1EC] shadow-[0_30px_80px_rgba(0,0,0,0.1)]">
-              <motion.img style={{ y }} src={IMAGES.portrait} alt="Amit Pall" className="w-full h-[116%] object-cover" />
+              <motion.img style={{ y }} src={images.portrait} alt="Amit Pall" className="w-full h-[116%] object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0A2540]/40 to-transparent" />
               <div className="absolute bottom-6 left-6 glass rounded-xl px-5 py-4">
                 <div className="font-display text-lg text-[#0A2540]">Amit Pall</div>
@@ -54,9 +53,9 @@ export const About = () => {
         {/* Timeline */}
         <div className="mt-20">
           <div className="grid md:grid-cols-4 gap-8">
-            {TIMELINE.map((t, i) => (
+            {timeline.map((t, i) => (
               <div key={`${t.year}-${i}`} className="relative">
-                {i < TIMELINE.length - 1 && (
+                {i < timeline.length - 1 && (
                   <div className="hidden md:block absolute top-[7px] left-1/2 w-full h-px bg-[#D9E1EC] z-0" />
                 )}
                 <Reveal delay={i * 0.08}>
