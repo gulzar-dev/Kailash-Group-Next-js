@@ -1,5 +1,5 @@
-import createClient from "node_modules/@sanity/client";
-import imageUrlBuilder from "node_modules/@sanity/image-url";
+import { createClient } from "@sanity/client";
+import imageUrlBuilder from "@sanity/image-url";
 
 export const sanityClient = createClient({
   projectId: "5p9x0hx0",
