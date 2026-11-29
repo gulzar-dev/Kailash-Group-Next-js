@@ -80,11 +80,14 @@ export const IMG_QUERY = `
 
 export const HERO_QUERY = `
   *[_type == "hero"] | order(_createdAt desc) {
-    title,
+    heading1,
+    heading2,
     subtitle,
-    description,
-    ctaPrimary,
-    ctaSecondary,
+    cta1Text,
+    cta2Text,
+    cta1Link,
+    cta2Link,
     backgroundImage,
+    imageAlt,
   }[0]
 `;

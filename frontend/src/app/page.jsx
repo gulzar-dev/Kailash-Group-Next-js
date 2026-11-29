@@ -1,5 +1,6 @@
 import { HomeClient } from "@/components/HomeClient";
 import { buildMetadata } from "@/lib/seo";
+import { getHero } from "@/lib/data";
 
 export const revalidate = 0;
 
@@ -12,5 +13,11 @@ export async function generateMetadata() {
 }
 
 export default async function HomePage() {
-  return <HomeClient />;
+  const hero = await getHero();
+
+  return (
+    <HomeClient
+      hero={hero}
+    />
+  );
 }

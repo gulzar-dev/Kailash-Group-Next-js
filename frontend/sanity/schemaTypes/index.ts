@@ -20,5 +20,6 @@ export const sanitySchema = {
     faq,
     community,
     image,
+    hero,
   ],
 } satisfies SchemaDefinition;

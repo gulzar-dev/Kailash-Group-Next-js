@@ -199,13 +199,16 @@ export const IMAGES = {
 };
 
 export const HERO = {
-  title: "Built on Expertise.",
-  subtitle: "Driven by Purpose.",
-  description:
+  heading1: "Built on Expertise.",
+  heading2: "Driven by Purpose.",
+  subtitle:
     "We bring legal, property investment and development across Australia into one connected group, creating lasting value for people and communities nationwide.",
-  ctaPrimary: "Explore Our Companies",
-  ctaSecondary: "Contact Us",
+  cta1Text: "Explore Our Companies",
+  cta2Text: "Contact Us",
+  cta1Link: "#companies",
+  cta2Link: "#contact",
   backgroundImage: IMAGES.hero,
+  imageAlt: "Australian skyline",
 };
 
 // ---- Sanity-backed content loaders (fall back to hardcoded data) ----
