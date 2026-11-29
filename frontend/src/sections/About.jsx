@@ -10,7 +10,9 @@ const chapters = [
   { n: "03", t: "Australian at heart", d: "Rooted in Parramatta, serving clients across Australia." },
 ];
 
-export const About = ({ timeline, images }) => {
+const DEFAULT_IMAGES = { portrait: "/amit-pall.webp" };
+
+export const About = ({ timeline, images = DEFAULT_IMAGES }) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
