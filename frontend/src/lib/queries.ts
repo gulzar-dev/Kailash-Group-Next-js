@@ -77,3 +77,14 @@ export const IMG_QUERY = `
     title,
   }
 `;
+
+export const HERO_QUERY = `
+  *[_type == "hero"] | order(_createdAt desc) {
+    title,
+    subtitle,
+    description,
+    ctaPrimary,
+    ctaSecondary,
+    backgroundImage,
+  }[0]
+`;

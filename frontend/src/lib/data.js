@@ -198,6 +198,16 @@ export const IMAGES = {
   trophy: "https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?auto=format&fit=crop&w=1000&q=80",
 };
 
+export const HERO = {
+  title: "Built on Expertise.",
+  subtitle: "Driven by Purpose.",
+  description:
+    "We bring legal, property investment and development across Australia into one connected group, creating lasting value for people and communities nationwide.",
+  ctaPrimary: "Explore Our Companies",
+  ctaSecondary: "Contact Us",
+  backgroundImage: IMAGES.hero,
+};
+
 // ---- Sanity-backed content loaders (fall back to hardcoded data) ----
 // Each loader tries Sanity first; on any error or empty result it returns the
 // hardcoded constant above, so the site keeps working even without Sanity.
@@ -211,6 +221,7 @@ import {
   AWARDS_QUERY,
   FAQS_QUERY,
   COMMUNITY_QUERY,
+  HERO_QUERY,
 } from "@/lib/queries";
 
 export const getCompanies = async () => {
@@ -246,4 +257,9 @@ export const getFaqs = async () => {
 export const getCommunity = async () => {
   const data = await sanityFetch(COMMUNITY_QUERY);
   return Array.isArray(data) && data.length ? data : COMMUNITY;
+};
+
+export const getHero = async () => {
+  const data = await sanityFetch(HERO_QUERY);
+  return data ? data : HERO;
 };

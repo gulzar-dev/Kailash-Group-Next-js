@@ -8,6 +8,7 @@ import award from "./award";
 import faq from "./faq";
 import community from "./community";
 import image from "./image";
+import hero from "./hero";
 
 export const sanitySchema = {
   types: [
