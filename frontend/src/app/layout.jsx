@@ -2,6 +2,10 @@ import "@/index.css";
 import { SiteChrome } from "./site-chrome";
 import { SITE_URL } from "@/lib/seo";
 import { organizationJsonLd, personJsonLd } from "@/lib/jsonld";
+import { sanityFetch } from "@/lib/sanity";
+import { buildMetadata } from "@/lib/seo";
+
+export const revalidate = 0;
 
 export const metadata = {
   ...(SITE_URL ? { metadataBase: new URL(SITE_URL) } : {}),
@@ -10,7 +14,7 @@ export const metadata = {
     "Where legal expertise meets property investment and development, delivering trusted solutions across Australia.",
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>

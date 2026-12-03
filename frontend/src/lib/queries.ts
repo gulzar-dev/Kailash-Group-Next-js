@@ -1,0 +1,93 @@
+import { sanityFetch } from "@/lib/sanity";
+
+export const COMPANY_QUERY = `
+  *[_type == "company"] | order(slug asc) {
+    slug,
+    name,
+    short,
+    tagline,
+    intro,
+    practice,
+    body,
+    accent,
+    image,
+    website,
+  }
+`;
+
+export const CONTACT_QUERY = `
+  *[_type == "contact"] | order(_createdAt desc) {
+    email,
+    phone,
+    phoneIntl,
+    address,
+    addressParts,
+    mailingAddress,
+    mapUrl,
+    mapEmbed,
+  }
+`;
+
+export const SERVICES_QUERY = `
+  *[_type == "service"] | order(slug asc) {
+    slug,
+    title,
+    desc,
+    image,
+  }
+`;
+
+export const TIMELINE_QUERY = `
+  *[_type == "timeline"] | order(years asc) {
+    year,
+    title,
+    desc,
+  }
+`;
+
+export const AWARDS_QUERY = `
+  *[_type == "award"] | order(years desc) {
+    year,
+    title,
+    org,
+    sentence,
+  }
+`;
+
+export const FAQS_QUERY = `
+  *[_type == "faq"] | order(_createdAt desc) {
+    q,
+    a,
+  }
+`;
+
+export const COMMUNITY_QUERY = `
+  *[_type == "community"] | order(title asc) {
+    title,
+    desc,
+    tag,
+    image,
+  }
+`;
+
+export const IMG_QUERY = `
+  *[_type == "image"] | order(_createdAt desc) {
+    asset,
+    alt,
+    title,
+  }
+`;
+
+export const HERO_QUERY = `
+  *[_type == "hero"] | order(_createdAt desc) {
+    heading1,
+    heading2,
+    subtitle,
+    cta1Text,
+    cta2Text,
+    cta1Link,
+    cta2Link,
+    backgroundImage,
+    imageAlt,
+  }[0]
+`;

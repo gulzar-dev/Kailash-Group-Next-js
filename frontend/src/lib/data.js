@@ -197,3 +197,72 @@ export const IMAGES = {
   portrait: "/amit-pall.webp",
   trophy: "https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?auto=format&fit=crop&w=1000&q=80",
 };
+
+export const HERO = {
+  heading1: "Built on Expertise.",
+  heading2: "Driven by Purpose.",
+  subtitle:
+    "We bring legal, property investment and development across Australia into one connected group, creating lasting value for people and communities nationwide.",
+  cta1Text: "Explore Our Companies",
+  cta2Text: "Contact Us",
+  cta1Link: "#companies",
+  cta2Link: "#contact",
+  backgroundImage: IMAGES.hero,
+  imageAlt: "Australian skyline",
+};
+
+// ---- Sanity-backed content loaders (fall back to hardcoded data) ----
+// Each loader tries Sanity first; on any error or empty result it returns the
+// hardcoded constant above, so the site keeps working even without Sanity.
+
+import { sanityFetch } from "@/lib/sanity";
+import {
+  COMPANY_QUERY,
+  CONTACT_QUERY,
+  SERVICES_QUERY,
+  TIMELINE_QUERY,
+  AWARDS_QUERY,
+  FAQS_QUERY,
+  COMMUNITY_QUERY,
+  HERO_QUERY,
+} from "@/lib/queries";
+
+export const getCompanies = async () => {
+  const data = await sanityFetch(COMPANY_QUERY);
+  return Array.isArray(data) && data.length ? data : COMPANIES;
+};
+
+export const getContact = async () => {
+  const data = await sanityFetch(CONTACT_QUERY);
+  return data && data.length ? data[0] : CONTACT;
+};
+
+export const getServices = async () => {
+  const data = await sanityFetch(SERVICES_QUERY);
+  return Array.isArray(data) && data.length ? data : SERVICES;
+};
+
+export const getTimeline = async () => {
+  const data = await sanityFetch(TIMELINE_QUERY);
+  return Array.isArray(data) && data.length ? data : TIMELINE;
+};
+
+export const getAwards = async () => {
+  const data = await sanityFetch(AWARDS_QUERY);
+  return Array.isArray(data) && data.length ? data : AWARDS;
+};
+
+export const getFaqs = async () => {
+  const data = await sanityFetch(FAQS_QUERY);
+  return Array.isArray(data) && data.length ? data : FAQS;
+};
+
+export const getCommunity = async () => {
+  const data = await sanityFetch(COMMUNITY_QUERY);
+  return Array.isArray(data) && data.length ? data : COMMUNITY;
+};
+
+export const getHero = async () => {
+  const data = await sanityFetch(HERO_QUERY);
+  return data ? data : HERO;
+};

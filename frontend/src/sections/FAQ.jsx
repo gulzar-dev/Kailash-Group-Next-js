@@ -4,11 +4,11 @@ import { Reveal } from "@/components/Reveal";
 import { FAQS } from "@/lib/data";
 import { faqPageJsonLd } from "@/lib/jsonld";
 
-export const FAQ = () => (
+export const FAQ = ({ faqs = FAQS }) => (
   <section id="faq" data-testid="faq-section" className="relative z-10 bg-[#F5F8FC] py-20 md:py-28">
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageJsonLd(FAQS)) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageJsonLd(faqs)) }}
     />
     <div className="max-w-[1400px] mx-auto px-6 sm:px-12">
       <Reveal className="max-w-2xl mb-12">
@@ -18,7 +18,7 @@ export const FAQ = () => (
       </Reveal>
 
       <div className="max-w-3xl space-y-4" data-testid="faq-list">
-        {FAQS.map((f, i) => (
+        {faqs.map((f, i) => (
           <Reveal key={f.q} delay={i * 0.06}>
             <details
               data-testid={`faq-item-${i}`}

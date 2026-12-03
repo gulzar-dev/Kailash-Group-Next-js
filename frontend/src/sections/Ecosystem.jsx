@@ -8,7 +8,7 @@ import { COMPANIES } from "../lib/data";
 
 // Orbital hub: three companies orbit the Kailash Group logo (desktop),
 // graceful grid on mobile.
-export const Ecosystem = () => {
+export const Ecosystem = ({ companies = COMPANIES }) => {
   const router = useRouter();
   const radius = 230;
 
@@ -37,7 +37,7 @@ export const Ecosystem = () => {
               animate={{ rotate: 360 }}
               transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
             >
-              {COMPANIES.map((c, i) => {
+              {companies.map((c, i) => {
                 const angle = (i / COMPANIES.length) * Math.PI * 2 - Math.PI / 2;
                 const cx = 310 + radius * Math.cos(angle) - 90;
                 const cy = 310 + radius * Math.sin(angle) - 90;

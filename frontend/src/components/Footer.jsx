@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CONTACT, COMPANIES } from "@/lib/data";
 
-export const Footer = () => (
+export const Footer = ({ companies = COMPANIES, contact = CONTACT }) => (
   <footer data-testid="site-footer" className="bg-[#0A2540] text-white pt-24 pb-10 relative z-10">
     <div className="max-w-[1400px] mx-auto px-6 sm:px-12">
       <div className="grid md:grid-cols-12 gap-12 pb-16 border-b border-white/10">
@@ -17,7 +17,7 @@ export const Footer = () => (
         <div className="md:col-span-3">
           <div className="text-sm font-semibold text-white mb-5">Companies</div>
           <ul className="space-y-3">
-            {COMPANIES.map((c) => (
+            {companies.map((c) => (
               <li key={c.slug}>
                 <Link href={`/company/${c.slug}`} className="text-white/70 hover:text-champagne transition-colors">
                   {c.name}
@@ -29,9 +29,9 @@ export const Footer = () => (
         <div className="md:col-span-4">
           <div className="text-sm font-semibold text-white mb-5">Contact</div>
           <ul className="space-y-3 text-white/70">
-            <li><a href={`tel:${CONTACT.phone}`} className="hover:text-champagne transition-colors">{CONTACT.phone}</a></li>
-            <li><a href={`mailto:${CONTACT.email}`} className="hover:text-champagne transition-colors">{CONTACT.email}</a></li>
-            <li className="text-white/50 font-light">{CONTACT.address}</li>
+            <li><a href={`tel:${contact.phone}`} className="hover:text-champagne transition-colors">{contact.phone}</a></li>
+            <li><a href={`mailto:${contact.email}`} className="hover:text-champagne transition-colors">{contact.email}</a></li>
+            <li className="text-white/50 font-light">{contact.address}</li>
           </ul>
         </div>
       </div>
