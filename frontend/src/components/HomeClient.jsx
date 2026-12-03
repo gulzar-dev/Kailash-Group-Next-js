@@ -12,7 +12,7 @@ import { Community } from "@/sections/Community";
 import { FAQ } from "@/sections/FAQ";
 import { Contact } from "@/sections/Contact";
 import { Footer } from "@/components/Footer";
-import { COMPANIES, CONTACT, SERVICES, TIMELINE, AWARDS, FAQS, COMMUNITY, HERO, FOUNDERQUOTE_FALLBACK, VALUEMARQUEE_FALLBACK } from "@/lib/data";
+import { COMPANIES, CONTACT, SERVICES, TIMELINE, AWARDS, FAQS, COMMUNITY, HERO, FOUNDERQUOTE_FALLBACK, VALUEMARQUEE_FALLBACK, AWARDPAGE_FALLBACK } from "@/lib/data";
 
 export function HomeClient({
   companies = COMPANIES,
