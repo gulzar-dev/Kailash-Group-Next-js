@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Footer } from "@/components/Footer";
+import { NavySeparator } from "@/components/NavySeparator";
 import { MaskLines, Reveal } from "@/components/Reveal";
 
 const COMPANY_AWARDS = [
@@ -298,6 +299,7 @@ export function AwardsView() {
         </div>
       </section>
 
+      <NavySeparator testId="awards-cta-footer-separator" />
       <Footer />
     </main>
   );

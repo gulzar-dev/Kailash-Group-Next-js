@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Footer } from "@/components/Footer";
+import { NavySeparator } from "@/components/NavySeparator";
 import { Reveal } from "@/components/Reveal";
 import { TIMELINE } from "@/lib/data";
 
@@ -197,6 +198,7 @@ export function AboutView() {
         </div>
       </section>
 
+      <NavySeparator testId="about-cta-footer-separator" />
       <Footer />
     </main>
   );
