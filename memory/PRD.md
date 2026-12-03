@@ -521,3 +521,12 @@ pseudo-3D parallax and an orbital company hub.
 - P1: CMS/admin to view enquiries in-app.
 - P2: Blog/insights, testimonials carousel, real brand logos & Amit Pall photo.
 - P2: Replace demo owner email with confirmed inbox; add reCAPTCHA on form.
+
+## Awards page layout refresh (2026-09)
+- `components/AwardsView.jsx`: per-company header (name, count, year range) + chronological timeline row
+  (year, dot + gold connector, then certificate). Every certificate sits centred in an identical
+  cream "mat" frame (square; Kuber 4:5) so portrait & landscape certificates look balanced.
+- Sideways-scanned landscape certificates rotated upright as new files `public/awards/*-landscape.jpg`
+  (Kailash 2022; Koala 2021/2022/2025/2026). Originals kept.
+- Click a certificate -> lightbox with prev/next (chronological, per company), Esc/arrow keys.
+- Sanity integration untouched.

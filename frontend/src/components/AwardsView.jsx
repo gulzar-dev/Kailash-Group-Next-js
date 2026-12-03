@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Trophy, Sparkles } from "lucide-react";
-import { motion } from "framer-motion";
+import { ArrowLeft, ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Footer } from "@/components/Footer";
 import { MaskLines, Reveal } from "@/components/Reveal";
 
@@ -14,7 +14,7 @@ const COMPANY_AWARDS = [
     color: "#0A2540",
     items: [
       { year: "2021", title: "Parramatta Local Business Awards", note: "Winner", image: "/awards/kailash-lawyers-2021-local-business-winner.webp" },
-      { year: "2022", title: "Parramatta Local Business Awards, Outstanding Professional Services", note: "Finalist", image: "/awards/kailash-lawyers-2022-parramatta-finalist.jpg" },
+      { year: "2022", title: "Parramatta Local Business Awards, Outstanding Professional Services", note: "Finalist", image: "/awards/kailash-lawyers-2022-parramatta-finalist-landscape.jpg" },
       { year: "2023", title: "Australian Small Business Champion Awards, Legal Services", note: "Finalist", image: "/awards/kailash-lawyers-2023-sbc-finalist.jpg" },
       { year: "2025", title: "Australian Professionals Small Business Champion Awards, Legal Services", note: "Finalist", image: "/awards/kailash-lawyers-2025-sbc-finalist.jpg" },
     ],
@@ -24,17 +24,18 @@ const COMPANY_AWARDS = [
     name: "Koala Invest",
     color: "#1E4E8C",
     items: [
-      { year: "2021", title: "Parramatta City Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2021-parramatta-finalist.jpg" },
-      { year: "2022", title: "Parramatta Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2022-parramatta-finalist.jpg" },
+      { year: "2021", title: "Parramatta City Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2021-parramatta-finalist-landscape.jpg" },
+      { year: "2022", title: "Parramatta Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2022-parramatta-finalist-landscape.jpg" },
       { year: "2023", title: "Australian Small Business Champion Awards", note: "Finalist", image: "/awards/koala-invest-2023-sbc-finalist.webp" },
-      { year: "2025", title: "Parramatta Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2025-parramatta-finalist.jpg" },
-      { year: "2026", title: "Parramatta Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2026-parramatta-finalist.jpg" },
+      { year: "2025", title: "Parramatta Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2025-parramatta-finalist-landscape.jpg" },
+      { year: "2026", title: "Parramatta Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2026-parramatta-finalist-landscape.jpg" },
     ],
   },
   {
     key: "kuber-projects",
     name: "Kuber Projects",
     color: "#C6A15B",
+    frame: "aspect-[4/5]",
     items: [
       { year: "2025", title: "PropertyGuru Asia Property Awards (Australia), Best Breakthrough Developer", note: "Winner", image: "/awards/kuber-projects-2025-best-breakthrough-developer.webp" },
       { year: "2025", title: "PropertyGuru Asia Property Awards (Australia), Best Housing Development (Western Australia), Kuber Villas, Mandurah", note: "Winner", image: "/awards/kuber-projects-2025-best-housing-development.webp" },
@@ -64,6 +65,34 @@ const awardSentence = (companyName, item) =>
 
 export function AwardsView() {
   useEffect(() => { window.scrollTo(0, 0); }, []);
+
+  // Lightbox: { companyKey, index } of the certificate being viewed
+  const [open, setOpen] = useState(null);
+  const openLightbox = (companyKey, index) => setOpen({ companyKey, index });
+  const closeLightbox = useCallback(() => setOpen(null), []);
+  const company = open ? COMPANY_AWARDS.find((c) => c.key === open.companyKey) : null;
+  const active = company ? { company, index: open.index, item: company.items[open.index] } : null;
+  const step = useCallback((dir) => {
+    setOpen((cur) => {
+      if (!cur) return cur;
+      const c = COMPANY_AWARDS.find((x) => x.key === cur.companyKey);
+      const n = c.items.length;
+      return { ...cur, index: (cur.index + dir + n) % n };
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => {
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowRight") step(1);
+      if (e.key === "ArrowLeft") step(-1);
+    };
+    window.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = prev; };
+  }, [open, closeLightbox, step]);
 
   return (
     <main data-testid="awards-page">
@@ -101,83 +130,168 @@ export function AwardsView() {
         </div>
       </section>
 
-      {/* Companies + awards */}
+      {/* Companies + awards — chronological timeline of uniformly matted frames */}
       <section className="bg-white py-20 md:py-24">
-        <div className="max-w-[1400px] mx-auto px-6 sm:px-12 space-y-20">
-          {COMPANY_AWARDS.map((co, idx) => (
-            <Reveal key={co.key}>
-              <div className="grid lg:grid-cols-12 gap-10 items-start">
-                <div className="lg:col-span-4">
-                  <span className="inline-block w-14 h-1 mb-6" style={{ background: co.color }} />
-                  <h2 className="font-display font-semibold text-3xl sm:text-4xl text-[#0A2540] leading-tight">
-                    {co.name}
-                  </h2>
-                  <p className="mt-4 text-sm text-[#5B6B7F] font-light">
-                    {co.items.length} recognition{co.items.length !== 1 ? "s" : ""} to date
-                  </p>
-                </div>
-
-                <div className="lg:col-span-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10 items-start">
-                  {co.items.map((a, i) => (
-                    <motion.div key={`${co.key}-${i}`} whileHover={{ y: -4 }} className="flex flex-col">
-                      {a.image ? (
-                        <div className="rounded-2xl overflow-hidden shadow-[0_8px_30px_rgba(10,37,64,0.12)]">
-                          <img
-                            src={a.image}
-                            alt={`${co.name} — ${a.title} (${a.year})`}
-                            className="w-full h-auto object-contain"
-                          />
-                        </div>
-                      ) : (
-                        <div
-                          className="w-11 h-11 rounded-full flex items-center justify-center shrink-0"
-                          style={{ background: `${co.color}18` }}
-                        >
-                          <Trophy size={18} style={{ color: co.color }} />
-                        </div>
-                      )}
-                      <div className="mt-4">
-                        <div className="font-display font-semibold text-xl text-[#0A2540] leading-none">
-                          {a.year}
-                        </div>
-                        <div className="mt-2 text-sm text-[#334155] leading-snug">{a.title}</div>
-                        {a.note && (
-                          <span className="mt-2 inline-block text-[10px] tracking-widest uppercase text-champagne font-semibold">
-                            {a.note}
-                          </span>
-                        )}
-                        <span className="sr-only">{awardSentence(co.name, a)}</span>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-
-              {co.highlights && (
-                <div className="mt-10 rounded-3xl border border-champagne/30 bg-gradient-to-br from-champagne/5 via-white to-white p-8 sm:p-10">
-                  <div className="flex items-center gap-3 mb-6">
-                    <Sparkles size={18} className="text-champagne" />
-                    <span className="font-display font-semibold text-[#0A2540] text-sm uppercase tracking-widest">
-                      Specifically identified
-                    </span>
-                  </div>
-                  <div className="grid md:grid-cols-3 gap-6">
-                    {co.highlights.map((h, i) => (
-                      <div key={i} className="border-l-2 border-champagne pl-5">
-                        <div className="font-display font-semibold text-3xl text-[#0A2540]">{h.year}</div>
-                        <div className="mt-2 text-sm text-[#334155] leading-snug">{h.title}</div>
-                        <span className="mt-3 inline-block text-[10px] tracking-widest uppercase text-champagne font-semibold">
-                          {h.tag}
+        <div className="max-w-[1400px] mx-auto px-6 sm:px-12 space-y-24">
+          {COMPANY_AWARDS.map((co) => {
+            const years = co.items.map((a) => a.year);
+            const range = years[0] === years[years.length - 1] ? years[0] : `${years[0]} – ${years[years.length - 1]}`;
+            return (
+              <Reveal key={co.key}>
+                <div data-testid={`awards-company-${co.key}`}>
+                  {/* Section header */}
+                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 mb-10 border-b border-[#0A2540]/10">
+                    <div>
+                      <span className="inline-block w-14 h-1 mb-5" style={{ background: co.color }} />
+                      <h2 className="font-display font-semibold text-3xl sm:text-4xl text-[#0A2540] leading-tight">
+                        {co.name}
+                      </h2>
+                    </div>
+                    <div className="flex items-center gap-3 text-sm text-[#5B6B7F] font-light">
+                      <span>
+                        <span className="font-display font-semibold text-[#0A2540] text-lg mr-1">
+                          {String(co.items.length).padStart(2, "0")}
                         </span>
-                      </div>
-                    ))}
+                        recognition{co.items.length !== 1 ? "s" : ""}
+                      </span>
+                      <span className="w-1 h-1 rounded-full bg-champagne" />
+                      <span className="tracking-wide">{range}</span>
+                    </div>
                   </div>
+
+                  {/* Timeline grid: one column per award, in chronological order */}
+                  <ol
+                    className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:[grid-template-columns:repeat(var(--cols),minmax(0,340px))] gap-x-6 gap-y-12"
+                    style={{ "--cols": co.items.length }}
+                  >
+                    {co.items.map((a, i) => {
+                      const isLast = i === co.items.length - 1;
+                      return (
+                        <li key={`${co.key}-${i}`} className="flex flex-col" data-testid={`award-item-${co.key}-${i}`}>
+                          {/* Year + timeline node */}
+                          <div className="font-display font-semibold text-2xl text-[#0A2540] leading-none">{a.year}</div>
+                          <div className="relative flex items-center h-6 mt-3 mb-4">
+                            {!isLast && (
+                              <span
+                                aria-hidden
+                                className="hidden lg:block absolute left-0 -right-6 top-1/2 h-px bg-gradient-to-r from-[#C6A15B]/80 to-[#C6A15B]/30"
+                              />
+                            )}
+                            <span
+                              aria-hidden
+                              className="relative z-10 w-3 h-3 rounded-full ring-4 ring-white"
+                              style={{ background: co.color }}
+                            />
+                          </div>
+
+                          {/* Uniform mat: portrait & landscape certificates sit centred in identical frames */}
+                          <motion.button
+                            type="button"
+                            onClick={() => openLightbox(co.key, i)}
+                            whileHover={{ y: -4 }}
+                            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                            className={`group relative w-full ${co.frame || "aspect-square"} rounded-2xl bg-gradient-to-br from-[#F5F1E8] via-[#FAF8F3] to-[#F1ECE1] border border-[#0A2540]/[0.06] hover:border-[#C6A15B]/60 transition-colors overflow-hidden cursor-zoom-in`}
+                            aria-label={`View ${a.title} (${a.year}) certificate`}
+                            data-testid={`award-frame-${co.key}-${i}`}
+                          >
+                            <span className="absolute inset-0 p-5 sm:p-6 flex items-center justify-center">
+                              <img
+                                src={a.image}
+                                alt={`${co.name} — ${a.title} (${a.year})`}
+                                loading="lazy"
+                                className="max-w-full max-h-full w-auto h-auto object-contain rounded-[3px] shadow-[0_12px_30px_rgba(10,37,64,0.18)] transition-transform duration-500 group-hover:scale-[1.03]"
+                              />
+                            </span>
+                            <span className="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-white/90 text-[#0A2540] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow">
+                              <Expand size={14} />
+                            </span>
+                          </motion.button>
+
+                          {/* Caption */}
+                          <div className="mt-4">
+                            {a.note && (
+                              <span className="inline-block text-[10px] tracking-widest uppercase text-champagne font-semibold">
+                                {a.note}
+                              </span>
+                            )}
+                            <div className="mt-1.5 text-sm text-[#334155] leading-snug">{a.title}</div>
+                            <span className="sr-only">{awardSentence(co.name, a)}</span>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ol>
                 </div>
-              )}
-            </Reveal>
-          ))}
+              </Reveal>
+            );
+          })}
         </div>
       </section>
+
+      {/* Lightbox */}
+      <AnimatePresence>
+        {active && (
+          <motion.div
+            key="award-lightbox"
+            data-testid="award-lightbox"
+            data-lenis-prevent
+            className="fixed inset-0 z-[100] bg-[#0A2540]/[0.92] backdrop-blur-sm flex items-center justify-center p-4 sm:p-10"
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            onClick={closeLightbox}
+          >
+            <button
+              type="button"
+              onClick={closeLightbox}
+              className="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center"
+              aria-label="Close"
+              data-testid="award-lightbox-close"
+            >
+              <X size={20} />
+            </button>
+            {active.company.items.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={(e) => { e.stopPropagation(); step(-1); }}
+                  className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center"
+                  aria-label="Previous award"
+                  data-testid="award-lightbox-prev"
+                >
+                  <ChevronLeft size={22} />
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => { e.stopPropagation(); step(1); }}
+                  className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center"
+                  aria-label="Next award"
+                  data-testid="award-lightbox-next"
+                >
+                  <ChevronRight size={22} />
+                </button>
+              </>
+            )}
+            <motion.figure
+              key={`${active.company.key}-${active.index}`}
+              initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-col items-center max-w-[90vw]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <img
+                src={active.item.image}
+                alt={`${active.company.name} — ${active.item.title} (${active.item.year})`}
+                className="max-h-[78vh] max-w-[84vw] w-auto h-auto object-contain rounded-md shadow-2xl bg-white"
+              />
+              <figcaption className="mt-5 text-center text-white">
+                <div className="text-[10px] tracking-widest uppercase text-champagne font-semibold">
+                  {active.item.year} · {active.item.note}
+                </div>
+                <div className="mt-1 text-sm text-white/80 max-w-xl">{active.item.title}</div>
+              </figcaption>
+            </motion.figure>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* CTA */}
       <section className="bg-[#0A2540] py-16 md:py-20 text-white">
