@@ -530,3 +530,5 @@ pseudo-3D parallax and an orbital company hub.
   (Kailash 2022; Koala 2021/2022/2025/2026). Originals kept.
 - Click a certificate -> lightbox with prev/next (chronological, per company), Esc/arrow keys.
 - Sanity integration untouched.
+- (Update) Timeline removed. Awards now use a fixed wrapping grid (1/2/3/4 cols) with year · note
+  caption under each card; items auto-sorted by year, so new awards are just appended to `items`.

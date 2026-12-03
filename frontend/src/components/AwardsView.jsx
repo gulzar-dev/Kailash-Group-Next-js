@@ -54,6 +54,12 @@ const COMPANY_AWARDS = [
   },
 ];
 
+// To add a new award: append an entry to the company's `items` (year, title, note, image in /public/awards).
+// Items are auto-sorted oldest -> newest, so order in the list doesn't matter; the grid wraps automatically.
+COMPANY_AWARDS.forEach((co) => {
+  co.items.sort((x, y) => Number(x.year) - Number(y.year));
+});
+
 const NOTE_VERB = {
   Winner: "won",
   Finalist: "was a finalist for",
@@ -159,31 +165,11 @@ export function AwardsView() {
                     </div>
                   </div>
 
-                  {/* Timeline grid: one column per award, in chronological order */}
-                  <ol
-                    className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:[grid-template-columns:repeat(var(--cols),minmax(0,340px))] gap-x-6 gap-y-12"
-                    style={{ "--cols": co.items.length }}
-                  >
+                  {/* Award grid: fixed card size that simply wraps onto new rows as awards are added each year */}
+                  <ol className="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-12">
                     {co.items.map((a, i) => {
-                      const isLast = i === co.items.length - 1;
                       return (
                         <li key={`${co.key}-${i}`} className="flex flex-col" data-testid={`award-item-${co.key}-${i}`}>
-                          {/* Year + timeline node */}
-                          <div className="font-display font-semibold text-2xl text-[#0A2540] leading-none">{a.year}</div>
-                          <div className="relative flex items-center h-6 mt-3 mb-4">
-                            {!isLast && (
-                              <span
-                                aria-hidden
-                                className="hidden lg:block absolute left-0 -right-6 top-1/2 h-px bg-gradient-to-r from-[#C6A15B]/80 to-[#C6A15B]/30"
-                              />
-                            )}
-                            <span
-                              aria-hidden
-                              className="relative z-10 w-3 h-3 rounded-full ring-4 ring-white"
-                              style={{ background: co.color }}
-                            />
-                          </div>
-
                           {/* Uniform mat: portrait & landscape certificates sit centred in identical frames */}
                           <motion.button
                             type="button"
@@ -209,12 +195,18 @@ export function AwardsView() {
 
                           {/* Caption */}
                           <div className="mt-4">
-                            {a.note && (
-                              <span className="inline-block text-[10px] tracking-widest uppercase text-champagne font-semibold">
-                                {a.note}
-                              </span>
-                            )}
-                            <div className="mt-1.5 text-sm text-[#334155] leading-snug">{a.title}</div>
+                            <div className="flex items-center gap-2.5">
+                              <span className="font-display font-semibold text-xl text-[#0A2540] leading-none">{a.year}</span>
+                              {a.note && (
+                                <>
+                                  <span aria-hidden className="w-1 h-1 rounded-full bg-champagne" />
+                                  <span className="text-[10px] tracking-widest uppercase text-champagne font-semibold">
+                                    {a.note}
+                                  </span>
+                                </>
+                              )}
+                            </div>
+                            <div className="mt-2 text-sm text-[#334155] leading-snug">{a.title}</div>
                             <span className="sr-only">{awardSentence(co.name, a)}</span>
                           </div>
                         </li>
