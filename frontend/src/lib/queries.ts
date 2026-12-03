@@ -91,3 +91,34 @@ export const HERO_QUERY = `
     imageAlt,
   }[0]
 `;
+
+// New queries for founderQuote, valueMarquee, and awardPage
+export const FOUNDERQUOTE_QUERY = `
+  *[_type == "founderQuote"] | order(_createdAt desc) [0] {
+    quote,
+    author,
+    role,
+    image,
+  }
+`;
+
+export const VALUEMARQUEE_QUERY = `
+  *[_type == "valueMarquee"] | order(_createdAt desc) [0] {
+    items,
+  }
+`;
+
+export const AWARDPAGE_QUERY = `
+  *[_type == "awardPage"] | order(_createdAt desc) [0] {
+    key,
+    name,
+    color,
+    frame,
+    items {
+      year,
+      title,
+      note,
+      image,
+    }
+  }
+`;

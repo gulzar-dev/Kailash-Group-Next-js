@@ -9,6 +9,9 @@ import faq from "./faq";
 import community from "./community";
 import image from "./image";
 import hero from "./hero";
+import founderQuote from "./founderQuote";
+import valueMarquee from "./valueMarquee";
+import awardPage from "./awardPage";
 
 export const sanitySchema = {
   types: [
@@ -21,5 +24,8 @@ export const sanitySchema = {
     community,
     image,
     hero,
+    founderQuote,
+    valueMarquee,
+    awardPage,
   ],
 } satisfies SchemaDefinition;

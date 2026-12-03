@@ -12,7 +12,7 @@ import { Community } from "@/sections/Community";
 import { FAQ } from "@/sections/FAQ";
 import { Contact } from "@/sections/Contact";
 import { Footer } from "@/components/Footer";
-import { COMPANIES, CONTACT, SERVICES, TIMELINE, AWARDS, FAQS, COMMUNITY, HERO } from "@/lib/data";
+import { COMPANIES, CONTACT, SERVICES, TIMELINE, AWARDS, FAQS, COMMUNITY, HERO, FOUNDERQUOTE_FALLBACK, VALUEMARQUEE_FALLBACK } from "@/lib/data";
 
 export function HomeClient({
   companies = COMPANIES,
@@ -23,6 +23,9 @@ export function HomeClient({
   community = COMMUNITY,
   contact = CONTACT,
   hero = HERO,
+  founderQuote = FOUNDERQUOTE_FALLBACK,
+  valueMarquee = VALUEMARQUEE_FALLBACK,
+  awardPage = AWARDPAGE_FALLBACK,
 }) {
   const scrollTo = useCallback((id) => {
     document.querySelector(id)?.scrollIntoView({ behavior: "smooth" });
@@ -38,12 +41,12 @@ export function HomeClient({
   return (
     <main data-testid="home-page">
       <Hero onExplore={() => scrollTo("#companies")} onContact={() => scrollTo("#contact")} hero={hero} />
-      <ValueMarquee />
+      <ValueMarquee valueMarquee={valueMarquee} />
       <Ecosystem companies={companies} />
       <Services services={services} />
       <About timeline={timeline} />
-      <Awards />
-      <FounderQuote />
+      <Awards awards={awards} />
+      <FounderQuote founderQuote={founderQuote} />
       <Community community={community} />
       <FAQ faqs={faqs} />
       <Contact contact={contact} companies={companies} />

@@ -225,6 +225,9 @@ import {
   FAQS_QUERY,
   COMMUNITY_QUERY,
   HERO_QUERY,
+  FOUNDERQUOTE_QUERY,
+  VALUEMARQUEE_QUERY,
+  AWARDPAGE_QUERY,
 } from "@/lib/queries";
 
 export const getCompanies = async () => {
@@ -264,5 +267,76 @@ export const getCommunity = async () => {
 
 export const getHero = async () => {
   const data = await sanityFetch(HERO_QUERY);
-  return data ? data : HERO;
+  return Array.isArray(data) && data.length ? data : HERO;
+};
+
+// New loaders for the newly created Sanity types, each falling back to
+// hardcoded data so the site keeps working without Sanity.
+
+export const getFounderQuote = async () => {
+  const data = await sanityFetch(FOUNDERQUOTE_QUERY);
+  return data ? data : FOUNDERQUOTE_FALLBACK;
+};
+
+export const getValueMarquee = async () => {
+  const data = await sanityFetch(VALUEMARQUEE_QUERY);
+  if (data && Array.isArray(data.items) && data.items.length) return data.items;
+  return VALUEMARQUEE_FALLBACK;
+};
+
+export const getAwardPage = async () => {
+  const data = await sanityFetch(AWARDPAGE_QUERY);
+  return data ? data : AWARDPAGE_FALLBACK;
+};
+
+// ---- Sanity type fallbacks (hardcoded defaults used when Sanity is empty/unavailable) ----
+
+export const FOUNDERQUOTE_FALLBACK = {
+  quote: "&ldquo;Integrity, expertise and purpose, that's the standard we hold ourselves to, every single time.&rdquo;",
+  author: "Amit Pall",
+  role: "Founder & CEO",
+  image: "/amit-pall.webp",
+};
+
+export const VALUEMARQUEE_FALLBACK = [
+  "Award-Winning Group",
+  "Recognised Since 2021",
+  "Local Business Award Winner",
+  "Australian Small Business Champion Finalist",
+  "PropertyGuru Asia Property Awards Winner 2025",
+  "Best Investment Housing Development",
+  "Best Housing Development \u2013 WA",
+];
+
+export const AWARDPAGE_FALLBACK = {
+  key: "kailash",
+  name: "Kailash Group",
+  color: "#0A2540",
+  frame: "16:9",
+  items: [
+    {
+      year: "2025",
+      title: "Best Breakthrough Developer",
+      note: "Kuber Projects won Best Breakthrough Developer at the PropertyGuru Asia Property Awards in 2025.",
+      image: "/award-feather.png",
+    },
+    {
+      year: "2025",
+      title: "Best Housing Development (WA)",
+      note: "Kuber Projects won Best Housing Development (Western Australia) at the PropertyGuru Asia Property Awards in 2025.",
+      image: "/award-feather.png",
+    },
+    {
+      year: "2025",
+      title: "Best Investment Housing Development",
+      note: "Kuber Projects won Best Investment Housing Development at the PropertyGuru Asia Property Awards in 2025.",
+      image: "/award-feather.png",
+    },
+    {
+      year: "2022",
+      title: "NSW Volunteer of the Year",
+      note: "Kailash Lawyers & Consultants received NSW Volunteer of the Year from the NSW Government in 2022.",
+      image: "/award-feather.png",
+    },
+  ],
 };
