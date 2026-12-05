@@ -30,146 +30,86 @@ export const COMPANIES = [
   {
     slug: "kailash-lawyers",
     name: "Kailash Lawyers & Consultants",
-    short: "Legal",
-    tagline: "Trusted Legal Advisory across Australia.",
-    intro:
-      "A Parramatta-based legal practice founded by Amit Pall, providing clear, principled legal guidance with a personal touch.",
-    practice: [
-      "Pro Bono Services",
-      "Property Law & Conveyancing",
-      "Business & Commercial Law",
-    ],
-    body:
-      "Kailash Lawyers & Consultants is committed to providing Pro Bono Services to individuals and communities in need, making legal support more accessible. We also offer personalised legal advisory to individuals and businesses, backed by professional expertise and genuine care.",
+    short: "Property & Commercial Law",
+    tagline: "Expert legal counsel for property, conveyancing and commercial matters",
+    intro: "Kailash Lawyers & Consultants is a full-service law firm based in Parramatta, NSW. We provide expert legal counsel in property law, conveyancing, and commercial law for individuals and businesses across Australia.",
+    practice: ["Property Law", "Conveyancing", "Commercial Law", "Estate Planning", "Litigation"],
+    body: "Our team of experienced lawyers delivers tailored legal solutions with a client-focused approach. From property transactions to business structuring, we ensure every detail is handled with professionalism and care.",
     accent: "#0A2540",
-    image: IMG.legal,
-    website: "https://www.kailash.com.au/",
+    image: "/services-koala.png",
+    website: "https://kailashlawyers.com.au",
   },
   {
     slug: "koala-invest",
     name: "Koala Invest",
-    short: "Real Estate",
-    tagline: "Research-led property investment.",
-    intro:
-      "A licensed real estate research and advisory firm focused on residential property investment for long-term wealth.",
-    practice: [
-      "Investment Strategy",
-      "Market & Suburb Research",
-      "Portfolio Advisory",
-      "Buyer Representation",
-    ],
-    body:
-      "Koala Invest guides everyday Australians toward financial success through data-driven property investment. With offices in Parramatta, NSW and Gurgaon, India, we pair rigorous research with a genuine commitment to community, adopting a koala for every client who joins the Koala Invest family.",
+    short: "Property Investment Advisory",
+    tagline: "Research-led property investment advisory services",
+    intro: "Koala Invest provides licensed, research-led residential property advisory across Australia. We help investors identify growth suburbs, evaluate development opportunities, and build diversified property portfolios.",
+    practice: ["Suburb Research", "Portfolio Strategy", "Buyer Representation", "Market Analysis"],
+    body: "Our advisory team combines local market expertise with data-driven insights to deliver trustworthy property investment guidance. We help you navigate the complexities of the Australian property market with confidence.",
     accent: "#1E4E8C",
-    image: IMG.apartment,
-    website: "https://koalainvest.com.au/",
+    image: "/services-invest.png",
+    website: "https://koalainvest.com.au",
   },
   {
     slug: "kuber-projects",
     name: "Kuber Projects",
-    short: "Develop",
-    tagline: "Turning vision into Australian homes.",
-    intro:
-      "An end-to-end property development company specialising in low-rise density projects with strong investor returns.",
-    practice: [
-      "Site Acquisition",
-      "Feasibility & Design",
-      "Project Delivery",
-      "Investor Returns",
-    ],
-    body:
-      "Kuber Projects delivers considered, high-quality residential developments from concept to completion. Our end-to-end approach to low-rise density projects is built to maximise ROI for investors while creating homes and communities Australians are proud to live in.",
+    short: "Low-Rise Property Developer",
+    tagline: "End-to-end delivery of residential developments",
+    intro: "Kuber Projects delivers end-to-end low-rise residential developments, from site acquisition and feasibility through to handover and investor returns.",
+    practice: ["Site Acquisition", "Feasibility Studies", "Development Management", "Project Delivery", "Investor Reporting"],
+    body: "Our development arm manages every stage of the property lifecycle. We combine strategic land selection, expert project management, and quality construction to deliver homes that communities love and investors trust.",
     accent: "#C6A15B",
-    image: IMG.housing,
-    website: "https://kuberprojects.com.au/",
-  },
-];
-
-export const SERVICES = [
-  {
-    slug: "kailash-lawyers",
-    title: "Legal Services",
-    desc: "Pro Bono Services supporting those in need, alongside property, conveyancing and commercial law, delivered with integrity and a personal touch.",
-    image: IMG.legal,
-  },
-  {
-    slug: "koala-invest",
-    title: "Real Estate Investment Solutions",
-    desc: "Research-led advisory that turns market data into resilient, long-term property portfolios.",
-    image: IMG.invest,
-  },
-  {
-    slug: "kuber-projects",
-    title: "Property Development",
-    desc: "End-to-end delivery of low-rise density projects engineered for quality and return.",
-    image: IMG.develop,
+    image: "/services-kuber.png",
+    website: "https://kuberprojects.com.au",
   },
 ];
 
 export const TIMELINE = [
-  { year: "2011", title: "Kailash Lawyers & Consultants", desc: "A full-service law firm established in the heart of Parramatta." },
-  { year: "2015", title: "Koala Invest", desc: "Research-led property investment advisory launched to guide Australian investors." },
-  { year: "2019", title: "Kuber Projects", desc: "Property development arm formed to deliver low-rise residential communities." },
-  { year: "2019", title: "An Integrated Group", desc: "Legal, investment and development unite under the Kailash Group brand." },
+  {
+    year: "2011",
+    title: "Kailash Lawyers & Consultants",
+    desc: "A full-service law firm established in the heart of Parramatta.",
+  },
+  {
+    year: "2015",
+    title: "Koala Invest",
+    desc: "Research-led property investment advisory launched to guide Australian investors.",
+  },
+  {
+    year: "2019",
+    title: "Kuber Projects",
+    desc: "Property development arm formed to deliver low-rise residential communities.",
+  },
+  {
+    year: "2019",
+    title: "An Integrated Group",
+    desc: "Legal, investment and development unite under the Kailash Group brand.",
+  },
 ];
 
 export const AWARDS = [
   {
-    year: "2025",
-    title: "Best Breakthrough Developer",
-    org: "PropertyGuru Asia Property Awards",
-    sentence:
-      "Kuber Projects won Best Breakthrough Developer at the PropertyGuru Asia Property Awards in 2025.",
+    year: "2023",
+    title: "Australian Small Business Champion Awards",
+    org: "Legal Services",
+    sentence: "Finalist recognition for legal services excellence.",
   },
   {
     year: "2025",
-    title: "Best Housing Development (WA)",
-    org: "PropertyGuru Asia Property Awards",
-    sentence:
-      "Kuber Projects won Best Housing Development (Western Australia) at the PropertyGuru Asia Property Awards in 2025.",
-  },
-  {
-    year: "2025",
-    title: "Best Investment Housing Development",
-    org: "PropertyGuru Asia Property Awards",
-    sentence:
-      "Kuber Projects won Best Investment Housing Development at the PropertyGuru Asia Property Awards in 2025.",
+    title: "PropertyGuru Asia Property Awards",
+    org: "(Australia)",
+    sentence: "Winner - Best Breakthrough Developer and Housing Development awards.",
   },
   {
     year: "2022",
     title: "NSW Volunteer of the Year",
     org: "NSW Government",
-    sentence:
-      "Kailash Lawyers & Consultants received NSW Volunteer of the Year from the NSW Government in 2022.",
+    sentence: "Recognition for volunteer contributions.",
   },
 ];
 
-export const FAQS = [
-  {
-    q: "What does Kailash Group do?",
-    a: "Kailash Group is an Australian company group operating three businesses: Kailash Lawyers & Consultants (legal services), Koala Invest (property investment advisory) and Kuber Projects (property development). Together, they offer legal counsel, research-led property investment and Residential & Commercial development to clients across Australia.",
-  },
-  {
-    q: "Which companies are part of Kailash Group?",
-    a: "Kailash Group is made up of three companies: Kailash Lawyers & Consultants, Koala Invest and Kuber Projects. Each operates in a distinct discipline, law, property investment and property development, under the same group.",
-  },
-  {
-    q: "Where does Kailash Group operate?",
-    a: "Kailash Group serves clients across Australia. Its head office is in Parramatta, NSW, with Koala Invest also maintaining an office in Gurgaon, India.",
-  },
-  {
-    q: "Who founded Kailash Group?",
-    a: "Kailash Group was founded by Amit Pall, who serves as Founder & Principal. Amit Pall began his legal practice in 2008 and established Kailash Lawyers & Consultants in 2011, the first of the group's three companies.",
-  },
-  {
-    q: "What awards has Kailash Group won?",
-    a: "Kuber Projects won Best Breakthrough Developer, Best Housing Development (Western Australia) and Best Investment Housing Development at the 2025 PropertyGuru Asia Property Awards. Kailash Lawyers & Consultants has also received NSW Volunteer of the Year from the NSW Government in 2022.",
-  },
-  {
-    q: "Does Kailash Lawyers offer pro bono services?",
-    a: "Yes, Kailash Lawyers & Consultants offers pro bono legal support to clients who need it most. This sits alongside its property, conveyancing and commercial law services.",
-  },
-];
+export const FAQS = [];
 
 export const COMMUNITY = [
   {
@@ -228,6 +168,10 @@ import {
   FOUNDERQUOTE_QUERY,
   VALUEMARQUEE_QUERY,
   AWARDPAGE_QUERY,
+  COMPANY_BY_SLUG_QUERY,
+  TEAMMEMBER_QUERY,
+  ABOUTVALUE_QUERY,
+  ALL_AWARDPAGES_QUERY,
 } from "@/lib/queries";
 
 export const getCompanies = async () => {
@@ -270,9 +214,6 @@ export const getHero = async () => {
   return Array.isArray(data) && data.length ? data : HERO;
 };
 
-// New loaders for the newly created Sanity types, each falling back to
-// hardcoded data so the site keeps working without Sanity.
-
 export const getFounderQuote = async () => {
   const data = await sanityFetch(FOUNDERQUOTE_QUERY);
   return data ? data : FOUNDERQUOTE_FALLBACK;
@@ -287,6 +228,26 @@ export const getValueMarquee = async () => {
 export const getAwardPage = async () => {
   const data = await sanityFetch(AWARDPAGE_QUERY);
   return data ? data : AWARDPAGE_FALLBACK;
+};
+
+export const getCompanyBySlug = async (slug) => {
+  const data = await sanityFetch(COMPANY_BY_SLUG_QUERY, { slug });
+  return data ? data : COMPANIES.find(c => c.slug === slug) || null;
+};
+
+export const getTeamMembers = async () => {
+  const data = await sanityFetch(TEAMMEMBER_QUERY);
+  return Array.isArray(data) && data.length ? data : TEAM_MEMBERS_FALLBACK;
+};
+
+export const getAboutValues = async () => {
+  const data = await sanityFetch(ABOUTVALUE_QUERY);
+  return Array.isArray(data) && data.length ? data : ABOUT_VALUES_FALLBACK;
+};
+
+export const getAwardPages = async () => {
+  const data = await sanityFetch(ALL_AWARDPAGES_QUERY);
+  return Array.isArray(data) && data.length ? data : AWARD_PAGES_FALLBACK;
 };
 
 // ---- Sanity type fallbacks (hardcoded defaults used when Sanity is empty/unavailable) ----
@@ -305,7 +266,7 @@ export const VALUEMARQUEE_FALLBACK = [
   "Australian Small Business Champion Finalist",
   "PropertyGuru Asia Property Awards Winner 2025",
   "Best Investment Housing Development",
-  "Best Housing Development \u2013 WA",
+  "Best Housing Development – WA",
 ];
 
 export const AWARDPAGE_FALLBACK = {
@@ -340,3 +301,73 @@ export const AWARDPAGE_FALLBACK = {
     },
   ],
 };
+
+export const TEAM_MEMBERS_FALLBACK = [
+  // Senior Leadership
+  { name: "Amit Pall", role: "CEO & Founder", initials: "AP", image: "/amit-pall.webp", color: "#0A2540", order: 1 },
+  { name: "Sumeet Gupta", role: "Business Head – India Operations", initials: "SG", image: "/sumeet-gupta.webp", color: "#1E4E8C", order: 2 },
+  { name: "CA Parvesh Goyal", role: "Group Finance Manager", initials: "PG", image: "/parvesh-goyal.webp", color: "#1E4E8C", order: 3 },
+  { name: "Siddharth Aggarwal", role: "Group Operations Manager", initials: "SA", image: "/siddharth-aggarwal.webp", color: "#1E4E8C", order: 4 },
+  { name: "Kunal Roy", role: "Head of Marketing", initials: "KR", image: "/kunal-roy.webp", color: "#1E4E8C", order: 5 },
+  // Executive Leadership
+  { name: "Victoria Soldatova", role: "Operations Administrator", initials: "VS", image: "/victoria-soldatova.webp", color: "#5B6B7F", order: 6 },
+  { name: "Himanshu Kushwaha", role: "IT Support", initials: "HK", image: "/himanshu-kushwaha.webp", color: "#5B6B7F", order: 7 },
+  { name: "Anshika Garg", role: "Human Resource", initials: "AG", image: "/anshika-garg.webp", color: "#5B6B7F", order: 8 },
+  { name: "Hema Rawat", role: "Junior Accountant", initials: "HR", image: "/hema-rawat.webp", color: "#5B6B7F", order: 9 },
+];
+
+export const ABOUT_VALUES_FALLBACK = [
+  { order: 1, title: "Integrity above all", description: "Every recommendation, contract and project is answerable to the client's long-term interest, never the short-term win." },
+  { order: 2, title: "Expertise that connects", description: "Legal, investment and development under one roof means the right specialist is never more than one conversation away." },
+  { order: 3, title: "Purpose beyond profit", description: "We measure success not only in value created but in the koalas protected, the elders supported and the communities strengthened." },
+];
+
+export const AWARD_PAGES_FALLBACK = [
+  {
+    key: "kailash-lawyers",
+    name: "Kailash Lawyers & Consultants",
+    color: "#0A2540",
+    frame: "aspect-square",
+    items: [
+      { year: "2021", title: "Parramatta Local Business Awards", note: "Winner", image: "/awards/kailash-lawyers-2021-local-business-winner.webp" },
+      { year: "2022", title: "Parramatta Local Business Awards, Outstanding Professional Services", note: "Finalist", image: "/awards/kailash-lawyers-2022-parramatta-finalist-landscape.jpg" },
+      { year: "2023", title: "Australian Small Business Champion Awards, Legal Services", note: "Finalist", image: "/awards/kailash-lawyers-2023-sbc-finalist.jpg" },
+      { year: "2025", title: "Australian Professionals Small Business Champion Awards, Legal Services", note: "Finalist", image: "/awards/kailash-lawyers-2025-sbc-finalist.jpg" },
+    ],
+  },
+  {
+    key: "koala-invest",
+    name: "Koala Invest",
+    color: "#1E4E8C",
+    frame: "aspect-square",
+    items: [
+      { year: "2021", title: "Parramatta City Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2021-parramatta-finalist-landscape.jpg" },
+      { year: "2022", title: "Parramatta Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2022-parramatta-finalist-landscape.jpg" },
+      { year: "2023", title: "Australian Small Business Champion Awards", note: "Finalist", image: "/awards/koala-invest-2023-sbc-finalist.webp" },
+      { year: "2025", title: "Parramatta Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2025-parramatta-finalist-landscape.jpg" },
+      { year: "2026", title: "Parramatta Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2026-parramatta-finalist-landscape.jpg" },
+    ],
+  },
+  {
+    key: "kuber-projects",
+    name: "Kuber Projects",
+    color: "#C6A15B",
+    frame: "aspect-[4/5]",
+    items: [
+      { year: "2025", title: "PropertyGuru Asia Property Awards (Australia), Best Breakthrough Developer", note: "Winner", image: "/awards/kuber-projects-2025-best-breakthrough-developer.webp" },
+      { year: "2025", title: "PropertyGuru Asia Property Awards (Australia), Best Housing Development (Western Australia), Kuber Villas, Mandurah", note: "Winner", image: "/awards/kuber-projects-2025-best-housing-development.webp" },
+      { year: "2025", title: "PropertyGuru Asia Property Awards (Australia), Best Investment Housing Development, Kuber Villas, Golden Bay", note: "Winner", image: "/awards/kuber-projects-2025-best-investment-housing-development.webp" },
+    ],
+  },
+  {
+    key: "notable-recognitions",
+    name: "Notable Recognitions",
+    color: "#B8912F",
+    frame: "aspect-square",
+    items: [
+      { year: "2022", title: "NSW Volunteer of the Year Award", note: "Recognition", image: "/awards/notable-2022-nsw-volunteer.jpg" },
+      { year: "2025", title: "Certificate of Excellence", note: "Winner", image: "/awards/notable-2025-certificate-excellence.jpg" },
+      { year: "2026", title: "Certificate of Excellence", note: "Winner", image: "/awards/notable-2026-certificate-excellence.jpg" },
+    ],
+  },
+];

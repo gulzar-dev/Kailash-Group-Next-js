@@ -122,3 +122,54 @@ export const AWARDPAGE_QUERY = `
     }
   }
 `;
+
+// Company by slug
+export const COMPANY_BY_SLUG_QUERY = `
+  *[_type == "company" && slug == $slug][0] {
+    slug,
+    name,
+    short,
+    tagline,
+    intro,
+    practice,
+    body,
+    accent,
+    image,
+    website,
+  }
+`;
+
+// Team member and about-value queries (new types)
+export const TEAMMEMBER_QUERY = `
+  *[_type == "teamMember"] | order(name asc) {
+    name,
+    role,
+    initials,
+    image,
+    color,
+  }
+`;
+
+export const ABOUTVALUE_QUERY = `
+  *[_type == "aboutValue"] | order(order asc) {
+    order,
+    title,
+    description,
+  }
+`;
+
+// All awardPage docs (for /awards page grouping)
+export const ALL_AWARDPAGES_QUERY = `
+  *[_type == "awardPage"] | order(name asc) {
+    key,
+    name,
+    color,
+    frame,
+    items {
+      year,
+      title,
+      note,
+      image,
+    }
+  }
+`;

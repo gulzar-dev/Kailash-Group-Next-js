@@ -7,86 +7,25 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Footer } from "@/components/Footer";
 import { NavySeparator } from "@/components/NavySeparator";
 import { MaskLines, Reveal } from "@/components/Reveal";
+import { TEAM_MEMBERS_FALLBACK, ABOUT_VALUES_FALLBACK } from "@/lib/data";
 
-const COMPANY_AWARDS = [
-  {
-    key: "kailash-lawyers",
-    name: "Kailash Lawyers & Consultants",
-    color: "#0A2540",
-    items: [
-      { year: "2021", title: "Parramatta Local Business Awards", note: "Winner", image: "/awards/kailash-lawyers-2021-local-business-winner.webp" },
-      { year: "2022", title: "Parramatta Local Business Awards, Outstanding Professional Services", note: "Finalist", image: "/awards/kailash-lawyers-2022-parramatta-finalist-landscape.jpg" },
-      { year: "2023", title: "Australian Small Business Champion Awards, Legal Services", note: "Finalist", image: "/awards/kailash-lawyers-2023-sbc-finalist.jpg" },
-      { year: "2025", title: "Australian Professionals Small Business Champion Awards, Legal Services", note: "Finalist", image: "/awards/kailash-lawyers-2025-sbc-finalist.jpg" },
-    ],
-  },
-  {
-    key: "koala-invest",
-    name: "Koala Invest",
-    color: "#1E4E8C",
-    items: [
-      { year: "2021", title: "Parramatta City Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2021-parramatta-finalist-landscape.jpg" },
-      { year: "2022", title: "Parramatta Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2022-parramatta-finalist-landscape.jpg" },
-      { year: "2023", title: "Australian Small Business Champion Awards", note: "Finalist", image: "/awards/koala-invest-2023-sbc-finalist.webp" },
-      { year: "2025", title: "Parramatta Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2025-parramatta-finalist-landscape.jpg" },
-      { year: "2026", title: "Parramatta Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2026-parramatta-finalist-landscape.jpg" },
-    ],
-  },
-  {
-    key: "kuber-projects",
-    name: "Kuber Projects",
-    color: "#C6A15B",
-    frame: "aspect-[4/5]",
-    items: [
-      { year: "2025", title: "PropertyGuru Asia Property Awards (Australia), Best Breakthrough Developer", note: "Winner", image: "/awards/kuber-projects-2025-best-breakthrough-developer.webp" },
-      { year: "2025", title: "PropertyGuru Asia Property Awards (Australia), Best Housing Development (Western Australia), Kuber Villas, Mandurah", note: "Winner", image: "/awards/kuber-projects-2025-best-housing-development.webp" },
-      { year: "2025", title: "PropertyGuru Asia Property Awards (Australia), Best Investment Housing Development, Kuber Villas, Golden Bay", note: "Winner", image: "/awards/kuber-projects-2025-best-investment-housing-development.webp" },
-    ],
-  },
-  {
-    key: "notable-recognitions",
-    name: "Notable Recognitions",
-    color: "#B8912F",
-    items: [
-      { year: "2022", title: "NSW Volunteer of the Year Award", note: "Recognition", image: "/awards/notable-2022-nsw-volunteer.jpg" },
-      { year: "2025", title: "Certificate of Excellence", note: "Winner", image: "/awards/notable-2025-certificate-excellence.jpg" },
-      { year: "2026", title: "Certificate of Excellence", note: "Winner", image: "/awards/notable-2026-certificate-excellence.jpg" },
-    ],
-  },
-];
-
-// To add a new award: append an entry to the company's `items` (year, title, note, image in /public/awards).
-// Items are auto-sorted oldest -> newest, so order in the list doesn't matter; the grid wraps automatically.
-COMPANY_AWARDS.forEach((co) => {
-  co.items.sort((x, y) => Number(x.year) - Number(y.year));
-});
-
-const NOTE_VERB = {
-  Winner: "won",
-  Finalist: "was a finalist for",
-  Recognition: "was recognised for",
-};
-
-const awardSentence = (companyName, item) =>
-  `${companyName} ${NOTE_VERB[item.note] || "was recognised for"} ${item.title} in ${item.year}.`;
-
-export function AwardsView() {
+export function AwardsView({ awardPages = [] }) {
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   // Lightbox: { companyKey, index } of the certificate being viewed
   const [open, setOpen] = useState(null);
   const openLightbox = (companyKey, index) => setOpen({ companyKey, index });
   const closeLightbox = useCallback(() => setOpen(null), []);
-  const company = open ? COMPANY_AWARDS.find((c) => c.key === open.companyKey) : null;
+  const company = open ? awardPages.find((c) => c.key === open.companyKey) : null;
   const active = company ? { company, index: open.index, item: company.items[open.index] } : null;
   const step = useCallback((dir) => {
     setOpen((cur) => {
       if (!cur) return cur;
-      const c = COMPANY_AWARDS.find((x) => x.key === cur.companyKey);
-      const n = c.items.length;
-      return { ...cur, index: (cur.index + dir + n) % n };
+      const c = awardPages.find((x) => x.key === cur.companyKey);
+      const n = c ? c.items.length : 0;
+      return { ...cur, index: (cur.index + dir + n) % (n || 1) };
     });
-  }, []);
+  }, [awardPages]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -99,7 +38,7 @@ export function AwardsView() {
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = prev; };
-  }, [open, closeLightbox, step]);
+  }, [open, closeLightbox, step, awardPages]);
 
   return (
     <main data-testid="awards-page">
@@ -140,26 +79,26 @@ export function AwardsView() {
       {/* Companies + awards — chronological timeline of uniformly matted frames */}
       <section className="bg-white py-20 md:py-24">
         <div className="max-w-[1400px] mx-auto px-6 sm:px-12 space-y-24">
-          {COMPANY_AWARDS.map((co) => {
-            const years = co.items.map((a) => a.year);
+          {awardPages.map((awardPage) => {
+            const years = awardPage.items.map((a) => a.year);
             const range = years[0] === years[years.length - 1] ? years[0] : `${years[0]} – ${years[years.length - 1]}`;
             return (
-              <Reveal key={co.key}>
-                <div data-testid={`awards-company-${co.key}`}>
+              <Reveal key={awardPage.key}>
+                <div data-testid={`awards-company-${awardPage.key}`}>
                   {/* Section header */}
                   <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 mb-10 border-b border-[#0A2540]/10">
                     <div>
-                      <span className="inline-block w-14 h-1 mb-5" style={{ background: co.color }} />
+                      <span className="inline-block w-14 h-1 mb-5" style={{ background: awardPage.color }} />
                       <h2 className="font-display font-semibold text-3xl sm:text-4xl text-[#0A2540] leading-tight">
-                        {co.name}
+                        {awardPage.name}
                       </h2>
                     </div>
                     <div className="flex items-center gap-3 text-sm text-[#5B6B7F] font-light">
                       <span>
                         <span className="font-display font-semibold text-[#0A2540] text-lg mr-1">
-                          {String(co.items.length).padStart(2, "0")}
+                          {String(awardPage.items.length).padStart(2, "0")}
                         </span>
-                        recognition{co.items.length !== 1 ? "s" : ""}
+                        recognition{awardPage.items.length !== 1 ? "s" : ""}
                       </span>
                       <span className="w-1 h-1 rounded-full bg-champagne" />
                       <span className="tracking-wide">{range}</span>
@@ -168,23 +107,23 @@ export function AwardsView() {
 
                   {/* Award grid: fixed card size that simply wraps onto new rows as awards are added each year */}
                   <ol className="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-12">
-                    {co.items.map((a, i) => {
+                    {awardPage.items.map((a, i) => {
                       return (
-                        <li key={`${co.key}-${i}`} className="flex flex-col" data-testid={`award-item-${co.key}-${i}`}>
+                        <li key={`${awardPage.key}-${i}`} className="flex flex-col" data-testid={`award-item-${awardPage.key}-${i}`}>
                           {/* Uniform mat: portrait & landscape certificates sit centred in identical frames */}
                           <motion.button
                             type="button"
-                            onClick={() => openLightbox(co.key, i)}
+                            onClick={() => openLightbox(awardPage.key, i)}
                             whileHover={{ y: -4 }}
                             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                            className={`group relative w-full ${co.frame || "aspect-square"} rounded-2xl bg-gradient-to-br from-[#F5F1E8] via-[#FAF8F3] to-[#F1ECE1] border border-[#0A2540]/[0.06] hover:border-[#C6A15B]/60 transition-colors overflow-hidden cursor-zoom-in`}
+                            className={`group relative w-full ${awardPage.frame || "aspect-square"} rounded-2xl bg-gradient-to-br from-[#F5F1E8] via-[#FAF8F3] to-[#F1ECE1] border border-[#0A2540]/[0.06] hover:border-[#C6A15B]/60 transition-colors overflow-hidden cursor-zoom-in`}
                             aria-label={`View ${a.title} (${a.year}) certificate`}
-                            data-testid={`award-frame-${co.key}-${i}`}
+                            data-testid={`award-frame-${awardPage.key}-${i}`}
                           >
                             <span className="absolute inset-0 p-5 sm:p-6 flex items-center justify-center">
                               <img
                                 src={a.image}
-                                alt={`${co.name} — ${a.title} (${a.year})`}
+                                alt={`${awardPage.name} — ${a.title} (${a.year})`}
                                 loading="lazy"
                                 className="max-w-full max-h-full w-auto h-auto object-contain rounded-[3px] shadow-[0_12px_30px_rgba(10,37,64,0.18)] transition-transform duration-500 group-hover:scale-[1.03]"
                               />
@@ -208,7 +147,6 @@ export function AwardsView() {
                               )}
                             </div>
                             <div className="mt-2 text-sm text-[#334155] leading-snug">{a.title}</div>
-                            <span className="sr-only">{awardSentence(co.name, a)}</span>
                           </div>
                         </li>
                       );
@@ -304,3 +242,56 @@ export function AwardsView() {
     </main>
   );
 }
+
+// Default fallback when Sanity has no awardPage docs yet — matches original COMPANY_AWARDS structure
+AwardsView.defaultProps = {
+  awardPages: [
+    {
+      key: "kailash-lawyers",
+      name: "Kailash Lawyers & Consultants",
+      color: "#0A2540",
+      frame: "aspect-square",
+      items: [
+        { year: "2021", title: "Parramatta Local Business Awards", note: "Winner", image: "/awards/kailash-lawyers-2021-local-business-winner.webp" },
+        { year: "2022", title: "Parramatta Local Business Awards, Outstanding Professional Services", note: "Finalist", image: "/awards/kailash-lawyers-2022-parramatta-finalist-landscape.jpg" },
+        { year: "2023", title: "Australian Small Business Champion Awards, Legal Services", note: "Finalist", image: "/awards/kailash-lawyers-2023-sbc-finalist.jpg" },
+        { year: "2025", title: "Australian Professionals Small Business Champion Awards, Legal Services", note: "Finalist", image: "/awards/kailash-lawyers-2025-sbc-finalist.jpg" },
+      ],
+    },
+    {
+      key: "koala-invest",
+      name: "Koala Invest",
+      color: "#1E4E8C",
+      frame: "aspect-square",
+      items: [
+        { year: "2021", title: "Parramatta City Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2021-parramatta-finalist-landscape.jpg" },
+        { year: "2022", title: "Parramatta Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2022-parramatta-finalist-landscape.jpg" },
+        { year: "2023", title: "Australian Small Business Champion Awards", note: "Finalist", image: "/awards/koala-invest-2023-sbc-finalist.webp" },
+        { year: "2025", title: "Parramatta Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2025-parramatta-finalist-landscape.jpg" },
+        { year: "2026", title: "Parramatta Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2026-parramatta-finalist-landscape.jpg" },
+      ],
+    },
+    {
+      key: "kuber-projects",
+      name: "Kuber Projects",
+      color: "#C6A15B",
+      frame: "aspect-[4/5]",
+      items: [
+        { year: "2025", title: "PropertyGuru Asia Property Awards (Australia), Best Breakthrough Developer", note: "Winner", image: "/awards/kuber-projects-2025-best-breakthrough-developer.webp" },
+        { year: "2025", title: "PropertyGuru Asia Property Awards (Australia), Best Housing Development (Western Australia), Kuber Villas, Mandurah", note: "Winner", image: "/awards/kuber-projects-2025-best-housing-development.webp" },
+        { year: "2025", title: "PropertyGuru Asia Property Awards (Australia), Best Investment Housing Development, Kuber Villas, Golden Bay", note: "Winner", image: "/awards/kuber-projects-2025-best-investment-housing-development.webp" },
+      ],
+    },
+    {
+      key: "notable-recognitions",
+      name: "Notable Recognitions",
+      color: "#B8912F",
+      frame: "aspect-square",
+      items: [
+        { year: "2022", title: "NSW Volunteer of the Year Award", note: "Recognition", image: "/awards/notable-2022-nsw-volunteer.jpg" },
+        { year: "2025", title: "Certificate of Excellence", note: "Winner", image: "/awards/notable-2025-certificate-excellence.jpg" },
+        { year: "2026", title: "Certificate of Excellence", note: "Winner", image: "/awards/notable-2026-certificate-excellence.jpg" },
+      ],
+    },
+  ],
+};

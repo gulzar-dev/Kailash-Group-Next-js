@@ -1,7 +1,6 @@
-import { COMPANIES } from "@/lib/data";
 import { CompanyView } from "@/components/CompanyView";
 import { buildMetadata } from "@/lib/seo";
-import { legalServiceJsonLd } from "@/lib/jsonld";
+import { getCompanyBySlug } from "@/lib/data";
 
 const SEO = {
   "kailash-lawyers": {
@@ -21,28 +20,38 @@ const SEO = {
   },
 };
 
-export function generateStaticParams() {
-  return COMPANIES.map((c) => ({ slug: c.slug }));
+export async function generateStaticParams() {
+  return [
+    { slug: "kailash-lawyers" },
+    { slug: "koala-invest" },
+    { slug: "kuber-projects" },
+  ];
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const company = COMPANIES.find((c) => c.slug === slug);
+  const company = await getCompanyBySlug(slug);
   const seo = SEO[slug] || { title: company ? company.name : "Kailash Group", description: company?.intro };
   return buildMetadata({ path: `/company/${slug}`, ...seo });
 }
 
 export default async function CompanyPage({ params }) {
   const { slug } = await params;
+  const company = await getCompanyBySlug(slug);
+
+  if (!company) {
+    return <CompanyView slug={slug} />;
+  }
+
   return (
     <>
       {slug === "kailash-lawyers" && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(legalServiceJsonLd()) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "LegalService", name: company.name, url: company.website || `https://kailashgroup.com.au/company/${slug}`, image: company.image, address: { "@type": "PostalAddress", streetAddress: "Suite 1, Level 2, 60 Phillip Street", addressLocality: "Parramatta", addressRegion: "NSW", postalCode: "2150", addressCountry: "AU" }, telephone: "+61 2 9633 4233" }) }}
         />
       )}
-      <CompanyView slug={slug} />
+      <CompanyView slug={slug} company={company} />
     </>
   );
 }

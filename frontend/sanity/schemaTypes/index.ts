@@ -13,6 +13,11 @@ import founderQuote from "./founderQuote";
 import valueMarquee from "./valueMarquee";
 import awardPage from "./awardPage";
 
+// New schema types
+import teamMember from "./teamMember";
+import aboutValue from "./aboutValue";
+import timelineEntry from "./timelineEntry";
+
 export const sanitySchema = {
   types: [
     company,
@@ -27,5 +32,8 @@ export const sanitySchema = {
     founderQuote,
     valueMarquee,
     awardPage,
+    teamMember,
+    aboutValue,
+    timelineEntry,
   ],
 } satisfies SchemaDefinition;

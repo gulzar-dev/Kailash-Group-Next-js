@@ -7,12 +7,9 @@ import { motion } from "framer-motion";
 import { ArrowLeft, ArrowUpRight, Check, ExternalLink } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { MaskLines, Reveal } from "@/components/Reveal";
-import { COMPANIES } from "@/lib/data";
 
-export function CompanyView({ slug }) {
+export function CompanyView({ slug, company }) {
   const router = useRouter();
-  const company = COMPANIES.find((c) => c.slug === slug);
-  const others = COMPANIES.filter((c) => c.slug !== slug);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -85,29 +82,7 @@ export function CompanyView({ slug }) {
         </div>
       </section>
 
-      {/* Other companies */}
-      <section className="bg-[#F5F8FC] py-16 md:py-20">
-        <div className="max-w-[1400px] mx-auto px-6 sm:px-12">
-          <h2 className="font-display text-3xl text-[#0A2540] mb-10">Explore the Group</h2>
-          <div className="grid sm:grid-cols-2 gap-6">
-            {others.map((o) => (
-              <motion.button
-                key={o.slug}
-                whileHover={{ y: -6 }}
-                onClick={() => router.push(`/company/${o.slug}`)}
-                data-testid={`related-${o.slug}`}
-                className="text-left rounded-2xl border border-[#D9E1EC] bg-white p-8 flex items-center justify-between group"
-              >
-                <div>
-                  <div className="font-display text-2xl text-[#0A2540]">{o.name}</div>
-                  <p className="mt-2 text-sm text-[#5B6B7F]">{o.tagline}</p>
-                </div>
-                <ArrowUpRight className="text-champagne group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-              </motion.button>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Footer */}
       <Footer />
     </main>
   );
