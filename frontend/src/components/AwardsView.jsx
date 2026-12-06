@@ -121,7 +121,7 @@ export function AwardsView({ awardPages = [] }) {
                           >
                             <span className="absolute inset-0 p-5 sm:p-6 flex items-center justify-center">
                               <img
-                                src={a.imageUrl}
+                                src={a.image}
                                 alt={`${awardPage.name} — ${a.title} (${a.year})`}
                                 loading="lazy"
                                 className="max-w-full max-h-full w-auto h-auto object-contain rounded-[3px] shadow-[0_12px_30px_rgba(10,37,64,0.18)] transition-transform duration-500 group-hover:scale-[1.03]"
@@ -208,7 +208,7 @@ export function AwardsView({ awardPages = [] }) {
               onClick={(e) => e.stopPropagation()}
             >
               <img
-                src={active.item.imageUrl}
+                src={active.item.image}
                 alt={`${active.company.name} — ${active.item.title} (${active.item.year})`}
                 className="max-h-[78vh] max-w-[84vw] w-auto h-auto object-contain rounded-md shadow-2xl bg-white"
               />
