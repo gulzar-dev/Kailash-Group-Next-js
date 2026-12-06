@@ -11,12 +11,6 @@ import {
   getCommunity,
   getFounderQuote,
   getValueMarquee,
-  getEcosystemSection,
-  getServicesSection,
-  getAboutSection,
-  getCommunitySection,
-  getFaqSection,
-  getContactSection,
 } from "@/lib/data";
 
 export const revalidate = 0;
@@ -40,12 +34,6 @@ export default async function HomePage() {
   const community = await getCommunity();
   const founderQuote = await getFounderQuote();
   const valueMarquee = await getValueMarquee();
-  const ecosystemSection = await getEcosystemSection();
-  const servicesSection = await getServicesSection();
-  const aboutSection = await getAboutSection();
-  const communitySection = await getCommunitySection();
-  const faqSection = await getFaqSection();
-  const contactSection = await getContactSection();
 
   return (
     <HomeClient
@@ -59,12 +47,6 @@ export default async function HomePage() {
       contact={contact}
       founderQuote={founderQuote}
       valueMarquee={valueMarquee}
-      ecosystemSection={ecosystemSection}
-      servicesSection={servicesSection}
-      aboutSection={aboutSection}
-      communitySection={communitySection}
-      faqSection={faqSection}
-      contactSection={contactSection}
     />
   );
 }

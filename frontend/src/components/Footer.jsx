@@ -7,18 +7,12 @@ export const Footer = ({ companies = COMPANIES, contact = CONTACT }) => (
       <div className="grid md:grid-cols-12 gap-12 pb-16 border-b border-white/10">
         <div className="md:col-span-5">
           <div className="inline-block">
-            <img src={contact.logoFooter || "/logo-footer.png"} alt="Kailash Group" className="h-14 w-auto" />
+            <img src="/logo-footer.png" alt="Kailash Group" className="h-14 w-auto" />
           </div>
           <p className="mt-6 max-w-md text-white/60 font-light leading-relaxed">
-            {contact.footerTagline || "Where legal expertise meets property investment and development, delivering trusted solutions across Australia."}
+            Where legal expertise meets property investment and development, delivering
+            trusted solutions across Australia.
           </p>
-          {Array.isArray(contact.socialLinks) && contact.socialLinks.length > 0 && (
-            <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
-              {contact.socialLinks.map((s) => (
-                <a key={s.label} href={s.url} target="_blank" rel="noreferrer" className="text-sm text-white/60 hover:text-champagne transition-colors">{s.label}</a>
-              ))}
-            </div>
-          )}
         </div>
         <div className="md:col-span-3">
           <div className="text-sm font-semibold text-white mb-5">Companies</div>
