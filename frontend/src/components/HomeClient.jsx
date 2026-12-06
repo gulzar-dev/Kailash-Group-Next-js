@@ -26,6 +26,12 @@ export function HomeClient({
   founderQuote = FOUNDERQUOTE_FALLBACK,
   valueMarquee = VALUEMARQUEE_FALLBACK,
   awardPage = AWARDPAGE_FALLBACK,
+  ecosystemSection,
+  servicesSection,
+  aboutSection,
+  communitySection,
+  faqSection,
+  contactSection,
 }) {
   const scrollTo = useCallback((id) => {
     document.querySelector(id)?.scrollIntoView({ behavior: "smooth" });
@@ -40,16 +46,16 @@ export function HomeClient({
 
   return (
     <main data-testid="home-page">
-      <Hero onExplore={() => scrollTo("#companies")} onContact={() => scrollTo("#contact")} hero={hero} />
+      <Hero onExplore={() => scrollTo(hero?.cta1Link?.startsWith("#") ? hero.cta1Link : "#companies")} onContact={() => scrollTo(hero?.cta2Link?.startsWith("#") ? hero.cta2Link : "#contact")} hero={hero} />
       <ValueMarquee valueMarquee={valueMarquee} />
-      <Ecosystem companies={companies} />
-      <Services services={services} />
-      <About timeline={timeline} />
+      <Ecosystem companies={companies} section={ecosystemSection} />
+      <Services services={services} section={servicesSection} />
+      <About timeline={timeline} section={aboutSection} />
       <Awards awards={awards} />
       <FounderQuote founderQuote={founderQuote} />
-      <Community community={community} />
-      <FAQ faqs={faqs} />
-      <Contact contact={contact} companies={companies} />
+      <Community community={community} section={communitySection} />
+      <FAQ faqs={faqs} section={faqSection} />
+      <Contact contact={contact} companies={companies} section={contactSection} />
       <Footer companies={companies} contact={contact} />
     </main>
   );

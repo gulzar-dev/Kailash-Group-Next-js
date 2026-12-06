@@ -143,6 +143,7 @@ export const COMPANY_BY_SLUG_QUERY = `
     "imageUrl": image.asset->url,
     image,
     website,
+    seo,
   }
 `;
 
@@ -234,5 +235,24 @@ export const NAVIGATION_QUERY = `
     items,
     ctaText,
     ctaLink,
+  }
+`;
+
+export const EMAILTEMPLATE_QUERY = `
+  *[_type == "emailTemplate"] | order(_createdAt desc) [0] {
+    enquiryNotification,
+    enquiryConfirmation,
+    rateLimitMessage,
+    invalidRequestMessage,
+    invalidSubmissionMessage,
+    errorMessage,
+  }
+`;
+
+export const LLMSCONTENT_QUERY = `
+  *[_type == "llmsContent"] | order(_createdAt desc) [0] {
+    introText,
+    founderText,
+    companies,
   }
 `;

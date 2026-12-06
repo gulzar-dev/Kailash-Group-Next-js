@@ -31,7 +31,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const company = await getCompanyBySlug(slug);
-  const seo = SEO[slug] || { title: company ? company.name : "Kailash Group", description: company?.intro };
+  const seo = company?.seo?.title ? { title: company.seo.title, description: company.seo.description || company?.intro } : (SEO[slug] || { title: company ? company.name : "Kailash Group", description: company?.intro });
   return buildMetadata({ path: `/company/${slug}`, ...seo });
 }
 

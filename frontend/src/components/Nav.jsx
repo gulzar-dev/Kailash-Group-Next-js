@@ -99,16 +99,16 @@ export const Nav = ({ navigation, companies = COMPANIES, contact }) => {
                       transition={{ duration: 0.18 }}
                       className="absolute left-1/2 -translate-x-1/2 top-full mt-4 min-w-[280px] glass rounded-xl overflow-hidden shadow-[0_20px_60px_rgba(10,37,64,0.12)]"
                     >
-                      {companies.map((c) => (
+                      {(l.children?.length ? l.children.map((ch) => ({ key: ch.label, href: ch.href, name: ch.label, sub: "" })) : companies.map((c) => ({ key: c.slug, href: `/company/${c.slug}`, name: c.name, sub: c.tagline }))).map((it) => (
                         <Link
-                          key={c.slug}
-                          href={`/company/${c.slug}`}
+                          key={it.key}
+                          href={it.href}
                           onClick={() => setDropdown(false)}
-                          data-testid={`nav-company-${c.slug}`}
+                          data-testid={`nav-company-${it.key}`}
                           className="block px-5 py-4 hover:bg-white/50 transition-colors border-b border-black/5 last:border-0"
                         >
-                          <div className="font-display font-semibold text-[#0A2540] text-sm">{c.name}</div>
-                          <div className="text-xs text-[#5B6B7F] mt-0.5">{c.tagline}</div>
+                          <div className="font-display font-semibold text-[#0A2540] text-sm">{it.name}</div>
+                          {it.sub && <div className="text-xs text-[#5B6B7F] mt-0.5">{it.sub}</div>}
                         </Link>
                       ))}
                     </motion.div>

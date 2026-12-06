@@ -8,7 +8,7 @@ import { COMPANIES } from "../lib/data";
 
 // Orbital hub: three companies orbit the Kailash Group logo (desktop),
 // graceful grid on mobile.
-export const Ecosystem = ({ companies = COMPANIES }) => {
+export const Ecosystem = ({ companies = COMPANIES, section }) => {
   const router = useRouter();
   const radius = 230;
 
@@ -17,11 +17,10 @@ export const Ecosystem = ({ companies = COMPANIES }) => {
       <div className="max-w-[1400px] mx-auto px-6 sm:px-12">
         <Reveal className="max-w-2xl mb-12">
           <h2 className="font-display font-semibold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#0A2540] leading-[1.1]">
-            One group,<br /><span className="italic font-accent text-champagne">three specialisms.</span>
+            {(() => { const h = section?.heading || "One group, three specialisms."; const i = h.indexOf(", "); return i > -1 ? <>{h.slice(0, i + 1)}<br /><span className="italic font-accent text-champagne">{h.slice(i + 2)}</span></> : h; })()}
           </h2>
           <p className="mt-6 text-lg text-[#475569] font-light">
-            Three companies orbit a single vision, connected by the Kailash Group brand,
-            each an expert in its own right.
+            {section?.subheading || "Three companies orbit a single vision, connected by the Kailash Group brand, each an expert in its own right."}
           </p>
         </Reveal>
 
@@ -56,7 +55,7 @@ export const Ecosystem = ({ companies = COMPANIES }) => {
                       <div className="overline text-[0.6rem] mb-2">{c.short}</div>
                       <div className="font-display text-lg leading-tight text-[#0A2540]">{c.name}</div>
                       <div className="mt-3 inline-flex items-center gap-1 text-xs text-champagne">
-                        Discover <ArrowUpRight size={14} />
+                        {section?.ctaText || "Discover"} <ArrowUpRight size={14} />
                       </div>
                     </div>
                   </motion.button>
@@ -66,7 +65,7 @@ export const Ecosystem = ({ companies = COMPANIES }) => {
             {/* center logo */}
             <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
               <div className="w-44 h-44 rounded-full bg-[#0A2540] flex items-center justify-center shadow-[0_20px_60px_rgba(10,37,64,0.35)]">
-                <img src="/kailash-logo-vertical-white.png" alt="Kailash Group" className="w-32 h-32 object-contain" />
+                <img src={section?.logoUrl || "/kailash-logo-vertical-white.png"} alt={section?.logoAlt || "Kailash Group"} className="w-32 h-32 object-contain" />
               </div>
             </div>
           </div>
@@ -85,7 +84,7 @@ export const Ecosystem = ({ companies = COMPANIES }) => {
                 <div className="font-display text-xl text-[#0A2540]">{c.name}</div>
                 <p className="mt-2 text-sm text-[#5B6B7F]">{c.tagline}</p>
                 <div className="mt-4 inline-flex items-center gap-1 text-xs text-champagne">
-                  Discover <ArrowUpRight size={14} />
+                  {section?.ctaText || "Discover"} <ArrowUpRight size={14} />
                 </div>
               </button>
             </Reveal>

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { z } from "zod";
-import { COMPANIES, CONTACT } from "@/lib/data";
+import { COMPANIES, CONTACT, getEmailTemplate, getContact } from "@/lib/data";
 
 // POST /api/enquiry
 // Validates + emails the site's contact form via Resend. Storage-free by design:
@@ -48,7 +48,7 @@ function sydneyTimestamp() {
   }).format(new Date());
 }
 
-function ownerEmailHtml(data, timestamp) {
+function ownerEmailHtml(data, timestamp, tpl) {
   const areaLabel = data.company || "General enquiry";
   return `
   <table width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;background:#f6f6f4;padding:32px">
@@ -56,10 +56,10 @@ function ownerEmailHtml(data, timestamp) {
       <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #eee">
         <tr><td style="background:#0A2540;padding:28px 32px">
           <div style="color:#C6A15B;font-size:12px;letter-spacing:3px;text-transform:uppercase">Kailash Group</div>
-          <div style="color:#ffffff;font-size:22px;margin-top:6px">New Website Enquiry</div>
+          <div style="color:#ffffff;font-size:22px;margin-top:6px">${tpl?.enquiryNotification?.header || "New Website Enquiry"}</div>
         </td></tr>
         <tr><td style="padding:28px 32px;color:#222">
-          <p style="margin:0 0 16px;color:#555">You've received a new enquiry from the website.</p>
+          <p style="margin:0 0 16px;color:#555">${tpl?.enquiryNotification?.body || "You've received a new enquiry from the website."}</p>
           <table width="100%" cellpadding="8" cellspacing="0" style="font-size:15px">
             <tr><td style="color:#888;width:140px">Name</td><td style="color:#111"><strong>${data.name}</strong></td></tr>
             <tr><td style="color:#888">Email</td><td style="color:#111">${data.email}</td></tr>
@@ -78,19 +78,18 @@ function ownerEmailHtml(data, timestamp) {
   </table>`;
 }
 
-function enquirerEmailHtml(data) {
+function enquirerEmailHtml(data, tpl, siteContact) {
   return `
   <table width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;background:#f6f6f4;padding:32px">
     <tr><td align="center">
       <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #eee">
         <tr><td style="background:#0A2540;padding:28px 32px">
           <div style="color:#C6A15B;font-size:12px;letter-spacing:3px;text-transform:uppercase">Kailash Group</div>
-          <div style="color:#ffffff;font-size:22px;margin-top:6px">Thank you, ${data.name}</div>
+          <div style="color:#ffffff;font-size:22px;margin-top:6px">${tpl?.enquiryConfirmation?.header?.replaceAll("{{name}}", data.name) || `Thank you, ${data.name}`}</div>
         </td></tr>
         <tr><td style="padding:28px 32px;color:#333;font-size:15px;line-height:1.6">
-          <p>We've received your enquiry and a member of our team will be in touch shortly.</p>
-          <p>At Kailash Group, legal expertise meets property investment and development, delivering trusted solutions across Australia.</p>
-          <p style="margin-top:24px;color:#888;font-size:13px">Warm regards,<br/>Kailash Group<br/>${CONTACT.address} &middot; ${CONTACT.phone}</p>
+          ${(tpl?.enquiryConfirmation?.body ? tpl.enquiryConfirmation.body.split("\n\n").filter(Boolean) : ["We've received your enquiry and a member of our team will be in touch shortly.", "At Kailash Group, legal expertise meets property investment and development, delivering trusted solutions across Australia."]).map((p) => `<p>${p}</p>`).join("")}
+          <p style="margin-top:24px;color:#888;font-size:13px">${tpl?.enquiryConfirmation?.footer ? tpl.enquiryConfirmation.footer.replace(/\n/g, "<br/>") : `Warm regards,<br/>Kailash Group<br/>${(siteContact || CONTACT).address} &middot; ${(siteContact || CONTACT).phone}`}</p>
         </td></tr>
       </table>
     </td></tr>
@@ -99,11 +98,12 @@ function enquirerEmailHtml(data) {
 
 export async function POST(request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const [tpl, siteContact] = await Promise.all([getEmailTemplate(), getContact()]);
 
   if (isRateLimited(ip)) {
     console.warn(JSON.stringify({ event: "enquiry_rate_limited", ip, at: new Date().toISOString() }));
     return NextResponse.json(
-      { error: "Too many enquiries from this address. Please try again later or call 02 9633 4233." },
+      { error: tpl?.rateLimitMessage || "Too many enquiries from this address. Please try again later or call 02 9633 4233." },
       { status: 429 }
     );
   }
@@ -112,17 +112,18 @@ export async function POST(request) {
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
+    return NextResponse.json({ error: tpl?.invalidRequestMessage || "Invalid request body." }, { status: 400 });
   }
 
   const parsed = EnquirySchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: parsed.error.issues[0]?.message || "Invalid submission." },
+      { error: parsed.error.issues[0]?.message || tpl?.invalidSubmissionMessage || "Invalid submission." },
       { status: 400 }
     );
   }
   const data = parsed.data;
+  const fillTpl = (s) => s.replaceAll("{{name}}", data.name).replaceAll("{{area}}", data.company || "General enquiry").replaceAll("{{areaLabel}}", data.company || "General enquiry");
 
   // Honeypot: real visitors never see or fill this field, bots often do.
   if (data.website) {
@@ -159,15 +160,15 @@ export async function POST(request) {
       to: [process.env.LEAD_NOTIFICATION_EMAIL],
       cc: ["amit@kailashgroup.com.au"],
       replyTo: data.email,
-      subject: `New enquiry - ${areaLabel} - ${data.name}`,
-      html: ownerEmailHtml(data, timestamp),
+      subject: tpl?.enquiryNotification?.subject ? fillTpl(tpl.enquiryNotification.subject) : `New enquiry - ${areaLabel} - ${data.name}`,
+      html: ownerEmailHtml(data, timestamp, tpl),
     });
     // Resend's SDK resolves with { data, error } instead of throwing on API-level failures.
     if (ownerResult.error) throw ownerResult.error;
   } catch (err) {
     console.error(JSON.stringify({ event: "enquiry_owner_email_failed", ip, error: String(err) }));
     return NextResponse.json(
-      { error: "Something went wrong sending your enquiry. Please call us on 02 9633 4233." },
+      { error: tpl?.errorMessage || "Something went wrong sending your enquiry. Please call us on 02 9633 4233." },
       { status: 502 }
     );
   }
@@ -176,8 +177,8 @@ export async function POST(request) {
     const confirmationResult = await resend.emails.send({
       from,
       to: [data.email],
-      subject: "We've received your enquiry — Kailash Group",
-      html: enquirerEmailHtml(data),
+      subject: tpl?.enquiryConfirmation?.subject ? fillTpl(tpl.enquiryConfirmation.subject) : "We've received your enquiry — Kailash Group",
+      html: enquirerEmailHtml(data, tpl, siteContact),
     });
     if (confirmationResult.error) throw confirmationResult.error;
   } catch (err) {

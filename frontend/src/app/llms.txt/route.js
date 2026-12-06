@@ -1,5 +1,5 @@
 import { SITE_URL } from "@/lib/seo";
-import { CONTACT, AWARDS } from "@/lib/data";
+import { CONTACT, AWARDS, getLlmsContent, getAwards, getContact } from "@/lib/data";
 
 // Plain-text, factual company description for AI/LLM crawlers (GPTBot, PerplexityBot,
 // ClaudeBot, Google-Extended, etc). No marketing language — see llms.txt convention.
@@ -24,17 +24,18 @@ const COMPANY_FACTS = [
   },
 ];
 
-function buildLlmsTxt() {
+function buildLlmsTxt({ doc, awards, contact }) {
+  const companies = doc?.companies?.length ? doc.companies : COMPANY_FACTS;
   const lines = [
     "# Kailash Group",
     "",
-    `Kailash Group is an Australian company group operating three businesses: legal services, property investment advisory and property development. Head office: ${CONTACT.address}. Areas served: Australia-wide.`,
+    doc?.introText || `Kailash Group is an Australian company group operating three businesses: legal services, property investment advisory and property development. Head office: ${contact.address}. Areas served: Australia-wide.`,
     "",
     "## Companies",
     "",
   ];
 
-  for (const c of COMPANY_FACTS) {
+  for (const c of companies) {
     lines.push(`### ${c.name}`);
     lines.push(c.what);
     lines.push(`Services: ${c.services.join(", ")}.`);
@@ -44,24 +45,24 @@ function buildLlmsTxt() {
   }
 
   lines.push("## Founder");
-  lines.push("Amit Pall, Founder & Principal of Kailash Group.");
+  lines.push(doc?.founderText || "Amit Pall, Founder & Principal of Kailash Group.");
   lines.push("");
 
   lines.push("## Awards");
-  for (const a of AWARDS) {
+  for (const a of awards) {
     lines.push(`- ${a.sentence}`);
   }
   lines.push("");
 
   lines.push("## Contact");
-  lines.push(`Phone: ${CONTACT.phoneIntl}`);
-  lines.push(`Email: ${CONTACT.email}`);
-  lines.push(`Address: ${CONTACT.address}`);
+  lines.push(`Phone: ${contact.phoneIntl}`);
+  lines.push(`Email: ${contact.email}`);
+  lines.push(`Address: ${contact.address}`);
   lines.push("");
 
   lines.push("## Links");
   lines.push(`- Kailash Group: ${SITE_URL}`);
-  for (const c of COMPANY_FACTS) {
+  for (const c of companies) {
     lines.push(`- ${c.name}: ${c.website}`);
   }
   lines.push("");
@@ -70,7 +71,9 @@ function buildLlmsTxt() {
 }
 
 export async function GET() {
-  return new Response(buildLlmsTxt(), {
+  const [doc, awardsData, contact] = await Promise.all([getLlmsContent(), getAwards(), getContact()]);
+  const awards = Array.isArray(awardsData) && awardsData.length ? awardsData : AWARDS;
+  return new Response(buildLlmsTxt({ doc, awards, contact }), {
     headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
 }

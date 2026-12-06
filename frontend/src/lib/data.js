@@ -181,6 +181,8 @@ import {
   FAQSECTION_QUERY,
   CONTACTSECTION_QUERY,
   NAVIGATION_QUERY,
+  EMAILTEMPLATE_QUERY,
+  LLMSCONTENT_QUERY,
 } from "@/lib/queries";
 
 const toImg = (item) => item.imageUrl || (typeof item.image === "string" ? item.image : "");
@@ -266,6 +268,10 @@ export const getCommunitySection = async () => (await sanityFetch(COMMUNITYSECTI
 export const getFaqSection = async () => (await sanityFetch(FAQSECTION_QUERY)) || null;
 
 export const getContactSection = async () => (await sanityFetch(CONTACTSECTION_QUERY)) || null;
+
+export const getEmailTemplate = async () => (await sanityFetch(EMAILTEMPLATE_QUERY)) || null;
+
+export const getLlmsContent = async () => (await sanityFetch(LLMSCONTENT_QUERY)) || null;
 
 export const getNavigation = async () => {
   const data = await sanityFetch(NAVIGATION_QUERY);

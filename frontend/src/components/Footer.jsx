@@ -7,11 +7,10 @@ export const Footer = ({ companies = COMPANIES, contact = CONTACT }) => (
       <div className="grid md:grid-cols-12 gap-12 pb-16 border-b border-white/10">
         <div className="md:col-span-5">
           <div className="inline-block">
-            <img src="/logo-footer.png" alt="Kailash Group" className="h-14 w-auto" />
+            <img src={contact.logoFooter || "/logo-footer.png"} alt="Kailash Group" className="h-14 w-auto" />
           </div>
           <p className="mt-6 max-w-md text-white/60 font-light leading-relaxed">
-            Where legal expertise meets property investment and development, delivering
-            trusted solutions across Australia.
+            {contact.footerTagline || "Where legal expertise meets property investment and development, delivering trusted solutions across Australia."}
           </p>
         </div>
         <div className="md:col-span-3">
