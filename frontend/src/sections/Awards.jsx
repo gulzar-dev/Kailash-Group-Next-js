@@ -28,20 +28,6 @@ export const Awards = ({ awards = AWARDS }) => (
         />
       </motion.div>
 
-      {awards && awards.length > 0 && (
-        <div className="mt-16">
-          <h3 className="font-display font-semibold text-2xl sm:text-3xl text-[#0A2540] mb-8">Recent Awards</h3>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {awards.map((award, i) => (
-              <div key={`${award.year}-${i}`} className="rounded-2xl border border-[#D9E1EC] bg-[#F5F8FC] p-6">
-                <div className="font-display font-semibold text-2xl text-[#0A2540]">{award.year}</div>
-                <div className="mt-2 font-medium text-sm text-[#0A2540]">{award.title}</div>
-                <p className="mt-1 text-sm text-[#5B6B7F] font-light">{award.org}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
     </div>
   </section>
 );

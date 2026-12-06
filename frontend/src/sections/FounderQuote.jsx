@@ -21,7 +21,7 @@ export const FounderQuote = ({ founderQuote = FOUNDERQUOTE_FALLBACK }) => (
               {founderQuote.quote}
             </p>
             <div className="mt-4 text-sm text-[#5B6B7F]">
-              <span className="font-semibold text-[#0A2540]">{founderQuote.author}</span>
+              <span className="font-semibold text-[#0A2540]">{founderQuote.author}{founderQuote.role ? ` — ${founderQuote.role}, Kailash Group` : ""}</span>
             </div>
           </div>
         </div>

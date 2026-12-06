@@ -327,7 +327,7 @@ export const getAwardPages = async () => {
 // ---- Sanity type fallbacks (hardcoded defaults used when Sanity is empty/unavailable) ----
 
 export const FOUNDERQUOTE_FALLBACK = {
-  quote: "&ldquo;Integrity, expertise and purpose, that's the standard we hold ourselves to, every single time.&rdquo;",
+  quote: "\u201CIntegrity, expertise and purpose, that\u2019s the standard we hold ourselves to, every single time.\u201D",
   author: "Amit Pall",
   role: "Founder & CEO",
   image: "/amit-pall.webp",

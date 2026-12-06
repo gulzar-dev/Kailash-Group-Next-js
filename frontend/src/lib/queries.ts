@@ -46,7 +46,7 @@ export const SERVICES_QUERY = `
 `;
 
 export const TIMELINE_QUERY = `
-  *[_type == "timelineEntry"] | order(sortOrder asc) {
+  *[_type == "timeline"] | order(year asc) {
     year,
     title,
     desc,
@@ -69,10 +69,9 @@ export const FAQS_QUERY = `
   }
 `;
 
-// Canonical community type in the deployed Studio is "communityPartner"
-// (image is an uploaded asset, not a URL string).
+// Matches preview site cards (seeded Community Cause docs, created order).
 export const COMMUNITY_QUERY = `
-  *[_type == "communityPartner"] | order(_createdAt asc) {
+  *[_type == "community"] | order(_createdAt asc) {
     title,
     desc,
     tag,
