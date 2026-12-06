@@ -262,7 +262,7 @@ export const getAwardPages = async () => {
         ...item,
         imageUrl: item.imageUrl,
       })),
-    });
+    }));
   }
   return data;
 };
