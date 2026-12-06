@@ -65,6 +65,8 @@ export const COMPANIES = [
   },
 ];
 
+export const SERVICES = [];
+
 export const TIMELINE = [
   {
     year: "2011",
