@@ -232,7 +232,15 @@ export const getAwardPage = async () => {
 
 export const getCompanyBySlug = async (slug) => {
   const data = await sanityFetch(COMPANY_BY_SLUG_QUERY, { slug });
-  return data ? data : COMPANIES.find(c => c.slug === slug) || null;
+  if (data) {
+    // Ensure practice is array and body is plain string (query returns pt::text())
+    return {
+      ...data,
+      practice: Array.isArray(data.practice) ? data.practice : (data.practice ? [data.practice] : []),
+      body: data.body ?? '',
+    };
+  }
+  return COMPANIES.find(c => c.slug === slug) || null;
 };
 
 export const getTeamMembers = async () => {
@@ -247,7 +255,16 @@ export const getAboutValues = async () => {
 
 export const getAwardPages = async () => {
   const data = await sanityFetch(ALL_AWARDPAGES_QUERY);
-  return Array.isArray(data) && data.length ? data : AWARD_PAGES_FALLBACK;
+  if (Array.isArray(data) && data.length) {
+    return data.map(page => ({
+      ...page,
+      items: page.items.map(item => ({
+        ...item,
+        imageUrl: item.imageUrl,
+      })),
+    });
+  }
+  return data;
 };
 
 // ---- Sanity type fallbacks (hardcoded defaults used when Sanity is empty/unavailable) ----
@@ -329,10 +346,10 @@ export const AWARD_PAGES_FALLBACK = [
     color: "#0A2540",
     frame: "aspect-square",
     items: [
-      { year: "2021", title: "Parramatta Local Business Awards", note: "Winner", image: "/awards/kailash-lawyers-2021-local-business-winner.webp" },
-      { year: "2022", title: "Parramatta Local Business Awards, Outstanding Professional Services", note: "Finalist", image: "/awards/kailash-lawyers-2022-parramatta-finalist-landscape.jpg" },
-      { year: "2023", title: "Australian Small Business Champion Awards, Legal Services", note: "Finalist", image: "/awards/kailash-lawyers-2023-sbc-finalist.jpg" },
-      { year: "2025", title: "Australian Professionals Small Business Champion Awards, Legal Services", note: "Finalist", image: "/awards/kailash-lawyers-2025-sbc-finalist.jpg" },
+      { year: "2021", title: "Parramatta Local Business Awards", note: "Winner", imageUrl: "/awards/kailash-lawyers-2021-local-business-winner.webp" },
+      { year: "2022", title: "Parramatta Local Business Awards, Outstanding Professional Services", note: "Finalist", imageUrl: "/awards/kailash-lawyers-2022-parramatta-finalist-landscape.jpg" },
+      { year: "2023", title: "Australian Small Business Champion Awards, Legal Services", note: "Finalist", imageUrl: "/awards/kailash-lawyers-2023-sbc-finalist.jpg" },
+      { year: "2025", title: "Australian Professionals Small Business Champion Awards, Legal Services", note: "Finalist", imageUrl: "/awards/kailash-lawyers-2025-sbc-finalist.jpg" },
     ],
   },
   {
@@ -341,11 +358,11 @@ export const AWARD_PAGES_FALLBACK = [
     color: "#1E4E8C",
     frame: "aspect-square",
     items: [
-      { year: "2021", title: "Parramatta City Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2021-parramatta-finalist-landscape.jpg" },
-      { year: "2022", title: "Parramatta Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2022-parramatta-finalist-landscape.jpg" },
-      { year: "2023", title: "Australian Small Business Champion Awards", note: "Finalist", image: "/awards/koala-invest-2023-sbc-finalist.webp" },
-      { year: "2025", title: "Parramatta Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2025-parramatta-finalist-landscape.jpg" },
-      { year: "2026", title: "Parramatta Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2026-parramatta-finalist-landscape.jpg" },
+      { year: "2021", title: "Parramatta City Local Business Awards", note: "Finalist", imageUrl: "/awards/koala-invest-2021-parramatta-finalist-landscape.jpg" },
+      { year: "2022", title: "Parramatta Local Business Awards", note: "Finalist", imageUrl: "/awards/koala-invest-2022-parramatta-finalist-landscape.jpg" },
+      { year: "2023", title: "Australian Small Business Champion Awards", note: "Finalist", imageUrl: "/awards/koala-invest-2023-sbc-finalist.webp" },
+      { year: "2025", title: "Parramatta Local Business Awards", note: "Finalist", imageUrl: "/awards/koala-invest-2025-parramatta-finalist-landscape.jpg" },
+      { year: "2026", title: "Parramatta Local Business Awards", note: "Finalist", imageUrl: "/awards/koala-invest-2026-parramatta-finalist-landscape.jpg" },
     ],
   },
   {
@@ -354,9 +371,9 @@ export const AWARD_PAGES_FALLBACK = [
     color: "#C6A15B",
     frame: "aspect-[4/5]",
     items: [
-      { year: "2025", title: "PropertyGuru Asia Property Awards (Australia), Best Breakthrough Developer", note: "Winner", image: "/awards/kuber-projects-2025-best-breakthrough-developer.webp" },
-      { year: "2025", title: "PropertyGuru Asia Property Awards (Australia), Best Housing Development (Western Australia), Kuber Villas, Mandurah", note: "Winner", image: "/awards/kuber-projects-2025-best-housing-development.webp" },
-      { year: "2025", title: "PropertyGuru Asia Property Awards (Australia), Best Investment Housing Development, Kuber Villas, Golden Bay", note: "Winner", image: "/awards/kuber-projects-2025-best-investment-housing-development.webp" },
+      { year: "2025", title: "PropertyGuru Asia Property Awards (Australia), Best Breakthrough Developer", note: "Winner", imageUrl: "/awards/kuber-projects-2025-best-breakthrough-developer.webp" },
+      { year: "2025", title: "PropertyGuru Asia Property Awards (Australia), Best Housing Development (Western Australia), Kuber Villas, Mandurah", note: "Winner", imageUrl: "/awards/kuber-projects-2025-best-housing-development.webp" },
+      { year: "2025", title: "PropertyGuru Asia Property Awards (Australia), Best Investment Housing Development, Kuber Villas, Golden Bay", note: "Winner", imageUrl: "/awards/kuber-projects-2025-best-investment-housing-development.webp" },
     ],
   },
   {
@@ -365,9 +382,9 @@ export const AWARD_PAGES_FALLBACK = [
     color: "#B8912F",
     frame: "aspect-square",
     items: [
-      { year: "2022", title: "NSW Volunteer of the Year Award", note: "Recognition", image: "/awards/notable-2022-nsw-volunteer.jpg" },
-      { year: "2025", title: "Certificate of Excellence", note: "Winner", image: "/awards/notable-2025-certificate-excellence.jpg" },
-      { year: "2026", title: "Certificate of Excellence", note: "Winner", image: "/awards/notable-2026-certificate-excellence.jpg" },
+      { year: "2022", title: "NSW Volunteer of the Year Award", note: "Recognition", imageUrl: "/awards/notable-2022-nsw-volunteer.jpg" },
+      { year: "2025", title: "Certificate of Excellence", note: "Winner", imageUrl: "/awards/notable-2025-certificate-excellence.jpg" },
+      { year: "2026", title: "Certificate of Excellence", note: "Winner", imageUrl: "/awards/notable-2026-certificate-excellence.jpg" },
     ],
   },
 ];

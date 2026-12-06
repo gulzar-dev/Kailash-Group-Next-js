@@ -7,7 +7,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Footer } from "@/components/Footer";
 import { NavySeparator } from "@/components/NavySeparator";
 import { MaskLines, Reveal } from "@/components/Reveal";
-import { TEAM_MEMBERS_FALLBACK, ABOUT_VALUES_FALLBACK } from "@/lib/data";
 
 export function AwardsView({ awardPages = [] }) {
   useEffect(() => { window.scrollTo(0, 0); }, []);
@@ -122,7 +121,7 @@ export function AwardsView({ awardPages = [] }) {
                           >
                             <span className="absolute inset-0 p-5 sm:p-6 flex items-center justify-center">
                               <img
-                                src={a.image}
+                                src={a.imageUrl}
                                 alt={`${awardPage.name} — ${a.title} (${a.year})`}
                                 loading="lazy"
                                 className="max-w-full max-h-full w-auto h-auto object-contain rounded-[3px] shadow-[0_12px_30px_rgba(10,37,64,0.18)] transition-transform duration-500 group-hover:scale-[1.03]"
@@ -209,7 +208,7 @@ export function AwardsView({ awardPages = [] }) {
               onClick={(e) => e.stopPropagation()}
             >
               <img
-                src={active.item.image}
+                src={active.item.imageUrl}
                 alt={`${active.company.name} — ${active.item.title} (${active.item.year})`}
                 className="max-h-[78vh] max-w-[84vw] w-auto h-auto object-contain rounded-md shadow-2xl bg-white"
               />
@@ -252,10 +251,10 @@ AwardsView.defaultProps = {
       color: "#0A2540",
       frame: "aspect-square",
       items: [
-        { year: "2021", title: "Parramatta Local Business Awards", note: "Winner", image: "/awards/kailash-lawyers-2021-local-business-winner.webp" },
-        { year: "2022", title: "Parramatta Local Business Awards, Outstanding Professional Services", note: "Finalist", image: "/awards/kailash-lawyers-2022-parramatta-finalist-landscape.jpg" },
-        { year: "2023", title: "Australian Small Business Champion Awards, Legal Services", note: "Finalist", image: "/awards/kailash-lawyers-2023-sbc-finalist.jpg" },
-        { year: "2025", title: "Australian Professionals Small Business Champion Awards, Legal Services", note: "Finalist", image: "/awards/kailash-lawyers-2025-sbc-finalist.jpg" },
+        { year: "2021", title: "Parramatta Local Business Awards", note: "Winner", imageUrl: "/awards/kailash-lawyers-2021-local-business-winner.webp" },
+        { year: "2022", title: "Parramatta Local Business Awards, Outstanding Professional Services", note: "Finalist", imageUrl: "/awards/kailash-lawyers-2022-parramatta-finalist-landscape.jpg" },
+        { year: "2023", title: "Australian Small Business Champion Awards, Legal Services", note: "Finalist", imageUrl: "/awards/kailash-lawyers-2023-sbc-finalist.jpg" },
+        { year: "2025", title: "Australian Professionals Small Business Champion Awards, Legal Services", note: "Finalist", imageUrl: "/awards/kailash-lawyers-2025-sbc-finalist.jpg" },
       ],
     },
     {
@@ -264,11 +263,11 @@ AwardsView.defaultProps = {
       color: "#1E4E8C",
       frame: "aspect-square",
       items: [
-        { year: "2021", title: "Parramatta City Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2021-parramatta-finalist-landscape.jpg" },
-        { year: "2022", title: "Parramatta Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2022-parramatta-finalist-landscape.jpg" },
-        { year: "2023", title: "Australian Small Business Champion Awards", note: "Finalist", image: "/awards/koala-invest-2023-sbc-finalist.webp" },
-        { year: "2025", title: "Parramatta Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2025-parramatta-finalist-landscape.jpg" },
-        { year: "2026", title: "Parramatta Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2026-parramatta-finalist-landscape.jpg" },
+        { year: "2021", title: "Parramatta City Local Business Awards", note: "Finalist", imageUrl: "/awards/koala-invest-2021-parramatta-finalist-landscape.jpg" },
+        { year: "2022", title: "Parramatta Local Business Awards", note: "Finalist", imageUrl: "/awards/koala-invest-2022-parramatta-finalist-landscape.jpg" },
+        { year: "2023", title: "Australian Small Business Champion Awards", note: "Finalist", imageUrl: "/awards/koala-invest-2023-sbc-finalist.webp" },
+        { year: "2025", title: "Parramatta Local Business Awards", note: "Finalist", imageUrl: "/awards/koala-invest-2025-parramatta-finalist-landscape.jpg" },
+        { year: "2026", title: "Parramatta Local Business Awards", note: "Finalist", imageUrl: "/awards/koala-invest-2026-parramatta-finalist-landscape.jpg" },
       ],
     },
     {
@@ -277,9 +276,9 @@ AwardsView.defaultProps = {
       color: "#C6A15B",
       frame: "aspect-[4/5]",
       items: [
-        { year: "2025", title: "PropertyGuru Asia Property Awards (Australia), Best Breakthrough Developer", note: "Winner", image: "/awards/kuber-projects-2025-best-breakthrough-developer.webp" },
-        { year: "2025", title: "PropertyGuru Asia Property Awards (Australia), Best Housing Development (Western Australia), Kuber Villas, Mandurah", note: "Winner", image: "/awards/kuber-projects-2025-best-housing-development.webp" },
-        { year: "2025", title: "PropertyGuru Asia Property Awards (Australia), Best Investment Housing Development, Kuber Villas, Golden Bay", note: "Winner", image: "/awards/kuber-projects-2025-best-investment-housing-development.webp" },
+        { year: "2025", title: "PropertyGuru Asia Property Awards (Australia), Best Breakthrough Developer", note: "Winner", imageUrl: "/awards/kuber-projects-2025-best-breakthrough-developer.webp" },
+        { year: "2025", title: "PropertyGuru Asia Property Awards (Australia), Best Housing Development (Western Australia), Kuber Villas, Mandurah", note: "Winner", imageUrl: "/awards/kuber-projects-2025-best-housing-development.webp" },
+        { year: "2025", title: "PropertyGuru Asia Property Awards (Australia), Best Investment Housing Development, Kuber Villas, Golden Bay", note: "Winner", imageUrl: "/awards/kuber-projects-2025-best-investment-housing-development.webp" },
       ],
     },
     {
@@ -288,9 +287,9 @@ AwardsView.defaultProps = {
       color: "#B8912F",
       frame: "aspect-square",
       items: [
-        { year: "2022", title: "NSW Volunteer of the Year Award", note: "Recognition", image: "/awards/notable-2022-nsw-volunteer.jpg" },
-        { year: "2025", title: "Certificate of Excellence", note: "Winner", image: "/awards/notable-2025-certificate-excellence.jpg" },
-        { year: "2026", title: "Certificate of Excellence", note: "Winner", image: "/awards/notable-2026-certificate-excellence.jpg" },
+        { year: "2022", title: "NSW Volunteer of the Year Award", note: "Recognition", imageUrl: "/awards/notable-2022-nsw-volunteer.jpg" },
+        { year: "2025", title: "Certificate of Excellence", note: "Winner", imageUrl: "/awards/notable-2025-certificate-excellence.jpg" },
+        { year: "2026", title: "Certificate of Excellence", note: "Winner", imageUrl: "/awards/notable-2026-certificate-excellence.jpg" },
       ],
     },
   ],

@@ -92,7 +92,6 @@ export const HERO_QUERY = `
   }[0]
 `;
 
-// New queries for founderQuote, valueMarquee, and awardPage
 export const FOUNDERQUOTE_QUERY = `
   *[_type == "founderQuote"] | order(_createdAt desc) [0] {
     quote,
@@ -118,7 +117,8 @@ export const AWARDPAGE_QUERY = `
       year,
       title,
       note,
-      image,
+      pt::text(note),
+      imageUrl: image.asset->url,
     }
   }
 `;
@@ -169,7 +169,8 @@ export const ALL_AWARDPAGES_QUERY = `
       year,
       title,
       note,
-      image,
+      pt::text(note),
+      imageUrl: image.asset->url,
     }
   }
 `;
