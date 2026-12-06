@@ -28,6 +28,10 @@ export const CONTACT_QUERY = `
     socialLinks,
     siteName,
     siteUrl,
+    "logoHeaderUrl": logoHeader.asset->url,
+    logoHeader,
+    "logoFooterUrl": logoFooter.asset->url,
+    logoFooter,
   }
 `;
 
@@ -170,5 +174,65 @@ export const ALL_AWARDPAGES_QUERY = `
     color,
     frame,
     items,
+  }
+`;
+
+export const ECOSYSTEMSECTION_QUERY = `
+  *[_type == "ecosystemSection"] | order(_createdAt desc) [0] {
+    heading,
+    subheading,
+    ctaText,
+    "logoUrl": logoImage.asset->url,
+    logoAlt,
+  }
+`;
+
+export const SERVICESSECTION_QUERY = `
+  *[_type == "servicesSection"] | order(_createdAt desc) [0] {
+    heading,
+    subheading,
+  }
+`;
+
+export const ABOUTSECTION_QUERY = `
+  *[_type == "aboutSection"] | order(_createdAt desc) [0] {
+    heading,
+    chapters,
+    "portraitUrl": portraitImage.asset->url,
+    portraitAlt,
+    nameLabel,
+    titleLabel,
+  }
+`;
+
+export const COMMUNITYSECTION_QUERY = `
+  *[_type == "communitySection"] | order(_createdAt desc) [0] {
+    heading,
+  }
+`;
+
+export const FAQSECTION_QUERY = `
+  *[_type == "faqSection"] | order(_createdAt desc) [0] {
+    heading,
+  }
+`;
+
+export const CONTACTSECTION_QUERY = `
+  *[_type == "contactSection"] | order(_createdAt desc) [0] {
+    heading,
+    formLabels,
+    submitText,
+    loadingText,
+    successMessage,
+    errorMessage,
+    contactCards,
+  }
+`;
+
+export const NAVIGATION_QUERY = `
+  *[_type == "navigation"] | order(_createdAt desc) [0] {
+    items,
+    ctaText,
+    ctaLink,
   }
 `;

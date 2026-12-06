@@ -4,13 +4,13 @@ import { motion } from "framer-motion";
 import { Reveal } from "../components/Reveal";
 import { COMMUNITY } from "../lib/data";
 
-export const Community = ({ community = COMMUNITY }) => (
+export const Community = ({ community = COMMUNITY, section }) => (
   <section id="community" data-testid="community-section" className="relative z-10 bg-[#EEF2F7] py-20 md:py-28 overflow-hidden">
     <div className="max-w-[1400px] mx-auto px-6 sm:px-12">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-10">
         <Reveal className="max-w-2xl">
           <h2 className="font-display font-semibold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#0A2540] leading-[1.1]">
-            Giving back, <span className="italic font-accent text-champagne">naturally.</span>
+            {(() => { const h = section?.heading || "Giving back, naturally."; const i = h.indexOf(", "); return i > -1 ? <>{h.slice(0, i + 1)}{" "}<span className="italic font-accent text-champagne">{h.slice(i + 2)}</span></> : h; })()}
           </h2>
         </Reveal>
       </div>

@@ -6,7 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 import { SERVICES } from "../lib/data";
 
-export const Services = ({ services = SERVICES }) => {
+export const Services = ({ services = SERVICES, section }) => {
   const router = useRouter();
   return (
     <section id="services" data-testid="services-section" className="relative z-10 bg-white py-20 md:py-28">
@@ -14,8 +14,11 @@ export const Services = ({ services = SERVICES }) => {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-10">
           <Reveal className="max-w-2xl">
             <h2 className="font-display font-semibold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#0A2540] leading-[1.1]">
-              Expertise, <span className="italic font-accent text-champagne">end to end.</span>
+              {(() => { const h = section?.heading || "Expertise, end to end."; const i = h.indexOf(", "); return i > -1 ? <>{h.slice(0, i + 1)}{" "}<span className="italic font-accent text-champagne">{h.slice(i + 2)}</span></> : h; })()}
             </h2>
+            {section?.subheading && (
+              <p className="mt-4 text-lg text-[#475569] font-light">{section.subheading}</p>
+            )}
           </Reveal>
         </div>
 

@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { COMPANIES } from "@/lib/data";
 
-const links = [
+const DEFAULT_LINKS = [
   { label: "Companies", to: "#companies", isDropdown: true },
   { label: "Services", to: "#services" },
   { label: "About", to: "/about", isPage: true },
@@ -15,13 +15,17 @@ const links = [
   { label: "Community", to: "#community" },
 ];
 
-export const Nav = () => {
+export const Nav = ({ navigation, companies = COMPANIES, contact }) => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [dropdown, setDropdown] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
   const closeTimer = useRef(null);
+  const links = navigation?.items?.length ? navigation.items : DEFAULT_LINKS;
+  const ctaLink = navigation?.ctaLink || "#contact";
+  const cta = ctaLink.startsWith("/") ? { to: ctaLink, isPage: true } : ctaLink;
+  const ctaText = navigation?.ctaText || "Contact Us";
 
   const darkPage = pathname === "/awards" || pathname?.startsWith("/company");
   const dark = !scrolled && darkPage;
@@ -67,7 +71,7 @@ export const Nav = () => {
     >
       <div className="max-w-[1400px] mx-auto px-6 sm:px-12 flex items-center justify-between">
         <Link href="/" data-testid="nav-logo" className="flex items-center group">
-          <img src={dark ? "/logo-footer.png" : "/logo-header.png"} alt="Kailash Group" className="h-10 sm:h-12 w-auto transition-transform group-hover:scale-[1.03]" />
+          <img src={dark ? (contact?.logoFooter || "/logo-footer.png") : (contact?.logoHeader || "/logo-header.png")} alt="Kailash Group" className="h-10 sm:h-12 w-auto transition-transform group-hover:scale-[1.03]" />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-9">
@@ -95,7 +99,7 @@ export const Nav = () => {
                       transition={{ duration: 0.18 }}
                       className="absolute left-1/2 -translate-x-1/2 top-full mt-4 min-w-[280px] glass rounded-xl overflow-hidden shadow-[0_20px_60px_rgba(10,37,64,0.12)]"
                     >
-                      {COMPANIES.map((c) => (
+                      {companies.map((c) => (
                         <Link
                           key={c.slug}
                           href={`/company/${c.slug}`}
@@ -126,10 +130,10 @@ export const Nav = () => {
 
         <button
           data-testid="nav-contact-btn"
-          onClick={() => goToHash("#contact")}
+          onClick={() => goToHash(cta)}
           className="hidden lg:inline-flex btn-gold px-6 py-2.5 text-sm"
         >
-          Contact Us
+          {ctaText}
         </button>
 
         <button
@@ -158,13 +162,13 @@ export const Nav = () => {
               </button>
             ))}
             <div className="h-px gold-line my-2" />
-            {COMPANIES.map((c) => (
+            {companies.map((c) => (
               <Link key={c.slug} href={`/company/${c.slug}`} onClick={() => setOpen(false)} className="text-sm text-[#5B6B7F]">
                 {c.name}
               </Link>
             ))}
-            <button onClick={() => goToHash("#contact")} className="btn-gold px-6 py-3 text-sm mt-2">
-              Contact Us
+            <button onClick={() => goToHash(cta)} className="btn-gold px-6 py-3 text-sm mt-2">
+              {ctaText}
             </button>
           </div>
         </motion.div>

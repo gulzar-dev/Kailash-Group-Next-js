@@ -174,6 +174,13 @@ import {
   TEAMMEMBER_QUERY,
   ABOUTVALUE_QUERY,
   ALL_AWARDPAGES_QUERY,
+  ECOSYSTEMSECTION_QUERY,
+  SERVICESSECTION_QUERY,
+  ABOUTSECTION_QUERY,
+  COMMUNITYSECTION_QUERY,
+  FAQSECTION_QUERY,
+  CONTACTSECTION_QUERY,
+  NAVIGATION_QUERY,
 } from "@/lib/queries";
 
 const toImg = (item) => item.imageUrl || (typeof item.image === "string" ? item.image : "");
@@ -195,6 +202,8 @@ export const getContact = async () => {
       address: doc.address ?? CONTACT.address,
       addressParts: doc.addressParts ?? CONTACT.addressParts,
       mailingAddress: doc.mailingAddress ?? CONTACT.mailingAddress,
+      logoHeader: doc.logoHeaderUrl || (typeof doc.logoHeader === "string" ? doc.logoHeader : ""),
+      logoFooter: doc.logoFooterUrl || (typeof doc.logoFooter === "string" ? doc.logoFooter : ""),
     };
   }
   return CONTACT;
@@ -244,6 +253,34 @@ export const getValueMarquee = async () => {
   const data = await sanityFetch(VALUEMARQUEE_QUERY);
   if (data && Array.isArray(data.items) && data.items.length) return data.items;
   return VALUEMARQUEE_FALLBACK;
+};
+
+export const getEcosystemSection = async () => (await sanityFetch(ECOSYSTEMSECTION_QUERY)) || null;
+
+export const getServicesSection = async () => (await sanityFetch(SERVICESSECTION_QUERY)) || null;
+
+export const getAboutSection = async () => (await sanityFetch(ABOUTSECTION_QUERY)) || null;
+
+export const getCommunitySection = async () => (await sanityFetch(COMMUNITYSECTION_QUERY)) || null;
+
+export const getFaqSection = async () => (await sanityFetch(FAQSECTION_QUERY)) || null;
+
+export const getContactSection = async () => (await sanityFetch(CONTACTSECTION_QUERY)) || null;
+
+export const getNavigation = async () => {
+  const data = await sanityFetch(NAVIGATION_QUERY);
+  if (data && Array.isArray(data.items) && data.items.length) {
+    const items = [...data.items]
+      .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
+      .map((it) => ({
+        label: it.label,
+        to: it.href,
+        isDropdown: !!it.isDropdown,
+        isPage: typeof it.href === "string" && it.href.startsWith("/"),
+      }));
+    return { items, ctaText: data.ctaText || "Contact Us", ctaLink: data.ctaLink || "#contact" };
+  }
+  return null;
 };
 
 export const getAwardPage = async () => {

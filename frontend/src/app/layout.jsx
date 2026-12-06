@@ -3,6 +3,7 @@ import { SiteChrome } from "./site-chrome";
 import { SITE_URL } from "@/lib/seo";
 import { organizationJsonLd, personJsonLd } from "@/lib/jsonld";
 import { sanityFetch } from "@/lib/sanity";
+import { getNavigation, getCompanies, getContact } from "@/lib/data";
 import { buildMetadata } from "@/lib/seo";
 
 export const revalidate = 0;
@@ -15,6 +16,10 @@ export const metadata = {
 };
 
 export default async function RootLayout({ children }) {
+  const navigation = await getNavigation();
+  const companies = await getCompanies();
+  const contact = await getContact();
+
   return (
     <html lang="en">
       <head>
@@ -28,7 +33,7 @@ export default async function RootLayout({ children }) {
         />
       </head>
       <body className="grain">
-        <SiteChrome>{children}</SiteChrome>
+        <SiteChrome navigation={navigation} companies={companies} contact={contact}>{children}</SiteChrome>
       </body>
     </html>
   );
