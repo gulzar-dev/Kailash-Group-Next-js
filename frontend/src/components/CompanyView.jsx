@@ -8,7 +8,7 @@ import { ArrowLeft, ArrowUpRight, Check, ExternalLink } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { MaskLines, Reveal } from "@/components/Reveal";
 
-export function CompanyView({ slug, company }) {
+export function CompanyView({ slug, company, contact }) {
   const router = useRouter();
 
   useEffect(() => {
@@ -83,7 +83,7 @@ export function CompanyView({ slug, company }) {
       </section>
 
       {/* Footer */}
-      <Footer />
+      <Footer contact={contact} />
     </main>
   );
 }

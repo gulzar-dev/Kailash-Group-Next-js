@@ -1,5 +1,5 @@
 import { AboutView } from "@/components/AboutView";
-import { getTeamMembers, getAboutValues, getTimeline } from "@/lib/data";
+import { getTeamMembers, getAboutValues, getTimeline, getContact } from "@/lib/data";
 
 export const metadata = {
   title: "About Kailash Group – Our Team, Values & Journey",
@@ -11,6 +11,7 @@ export default async function AboutPage() {
   const teamMembers = await getTeamMembers();
   const aboutValues = await getAboutValues();
   const timeline = await getTimeline();
+  const contact = await getContact();
 
-  return <AboutView teamMembers={teamMembers} aboutValues={aboutValues} timeline={timeline} />;
+  return <AboutView teamMembers={teamMembers} aboutValues={aboutValues} timeline={timeline} contact={contact} />;
 }

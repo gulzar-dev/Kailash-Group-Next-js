@@ -187,7 +187,17 @@ export const getCompanies = async () => {
 
 export const getContact = async () => {
   const data = await sanityFetch(CONTACT_QUERY);
-  return data && data.length ? data[0] : CONTACT;
+  if (Array.isArray(data) && data.length) {
+    const doc = data[0];
+    return {
+      ...CONTACT,
+      ...doc,
+      address: doc.address ?? CONTACT.address,
+      addressParts: doc.addressParts ?? CONTACT.addressParts,
+      mailingAddress: doc.mailingAddress ?? CONTACT.mailingAddress,
+    };
+  }
+  return CONTACT;
 };
 
 export const getServices = async () => {
@@ -207,7 +217,9 @@ export const getAwards = async () => {
 
 export const getFaqs = async () => {
   const data = await sanityFetch(FAQS_QUERY);
-  return Array.isArray(data) && data.length ? data : FAQS;
+  return Array.isArray(data) && data.length
+    ? data.map((f) => ({ q: f.question, a: f.answer }))
+    : FAQS;
 };
 
 export const getCommunity = async () => {

@@ -38,7 +38,7 @@ export const Ecosystem = ({ companies = COMPANIES }) => {
               transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
             >
               {companies.map((c, i) => {
-                const angle = (i / COMPANIES.length) * Math.PI * 2 - Math.PI / 2;
+                const angle = (i / companies.length) * Math.PI * 2 - Math.PI / 2;
                 const cx = 310 + radius * Math.cos(angle) - 90;
                 const cy = 310 + radius * Math.sin(angle) - 90;
                 return (
@@ -74,7 +74,7 @@ export const Ecosystem = ({ companies = COMPANIES }) => {
 
         {/* Mobile / tablet grid */}
         <div className="lg:hidden grid sm:grid-cols-3 gap-5">
-          {COMPANIES.map((c) => (
+          {companies.map((c) => (
             <Reveal key={c.slug}>
               <button
                 data-testid={`orbit-mobile-${c.slug}`}

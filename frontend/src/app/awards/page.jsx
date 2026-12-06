@@ -1,5 +1,5 @@
 import { AwardsView } from "@/components/AwardsView";
-import { getAwardPages } from "@/lib/data";
+import { getAwardPages, getContact } from "@/lib/data";
 
 export const metadata = {
   title: "Awards & Recognition, Kailash Group",
@@ -14,5 +14,6 @@ export default async function AwardsPage() {
   } catch (e) {
     console.error("Error fetching awardPages:", e);
   }
-  return <AwardsView awardPages={awardPages} />;
+  const contact = await getContact();
+  return <AwardsView awardPages={awardPages} contact={contact} />;
 }

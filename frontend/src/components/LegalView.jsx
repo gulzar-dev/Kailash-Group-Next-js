@@ -212,7 +212,7 @@ const CONTENT = {
   disclaimer: { title: "Disclaimer", lastUpdated: "13 August 2026", sections: DISCLAIMER_SECTIONS },
 };
 
-export function LegalView({ slug }) {
+export function LegalView({ slug, contact }) {
   const doc = CONTENT[slug];
   useEffect(() => { window.scrollTo(0, 0); }, [slug]);
 
@@ -258,7 +258,7 @@ export function LegalView({ slug }) {
           ))}
         </div>
       </section>
-      <Footer />
+      <Footer contact={contact} />
     </main>
   );
 }

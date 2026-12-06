@@ -3,7 +3,7 @@
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 
-export function AboutView({ teamMembers = [], aboutValues = [], timeline = [] }) {
+export function AboutView({ teamMembers = [], aboutValues = [], timeline = [], contact }) {
   return (
     <main data-testid="about-page">
       <section className="relative min-h-[85vh] flex items-end overflow-hidden bg-[#0A2540]">
@@ -38,7 +38,54 @@ export function AboutView({ teamMembers = [], aboutValues = [], timeline = [] })
           </div>
         </div>
       </section>
-      <Footer />
+      {aboutValues.length > 0 && (
+        <section className="bg-white py-20 md:py-24">
+          <div className="max-w-[1400px] mx-auto px-6 sm:px-12">
+            <Reveal>
+              <h2 className="font-display font-semibold text-3xl sm:text-4xl text-[#0A2540] leading-[1.1]">
+                Our <span className="italic font-accent text-champagne">values.</span>
+              </h2>
+            </Reveal>
+            <div className="mt-10 grid md:grid-cols-3 gap-6">
+              {aboutValues.map((v, i) => (
+                <Reveal key={v.title} delay={i * 0.08}>
+                  <div className="rounded-2xl border border-[#0A2540]/10 bg-[#FAF8F3] p-7 h-full">
+                    <div className="font-display font-semibold text-xl text-[#0A2540]">{v.title}</div>
+                    <p className="mt-3 text-sm text-[#5B6B7F] font-light leading-relaxed">{v.description}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+      {teamMembers.length > 0 && (
+        <section className="bg-[#F5F8FC] py-20 md:py-24">
+          <div className="max-w-[1400px] mx-auto px-6 sm:px-12">
+            <Reveal>
+              <h2 className="font-display font-semibold text-3xl sm:text-4xl text-[#0A2540] leading-[1.1]">
+                Our <span className="italic font-accent text-champagne">team.</span>
+              </h2>
+            </Reveal>
+            <div className="mt-10 grid grid-cols-2 md:grid-cols-3 gap-6">
+              {teamMembers.map((m, i) => (
+                <Reveal key={m.name} delay={i * 0.05}>
+                  <div className="rounded-2xl bg-white border border-[#0A2540]/10 p-6 h-full text-center">
+                    {typeof m.image === "string" && m.image ? (
+                      <img src={m.image} alt={m.name} className="w-24 h-24 mx-auto rounded-full object-cover" loading="lazy" />
+                    ) : (
+                      <div className="w-24 h-24 mx-auto rounded-full flex items-center justify-center font-display font-semibold text-white text-xl" style={{ background: m.color || "#0A2540" }}>{m.initials}</div>
+                    )}
+                    <div className="mt-4 font-display font-semibold text-[#0A2540]">{m.name}</div>
+                    <div className="mt-1 text-sm text-[#5B6B7F] font-light">{m.role}</div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+      <Footer contact={contact} />
     </main>
   );
 }

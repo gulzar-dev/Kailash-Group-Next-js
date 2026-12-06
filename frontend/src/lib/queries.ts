@@ -15,7 +15,7 @@ export const COMPANY_QUERY = `
 `;
 
 export const CONTACT_QUERY = `
-  *[_type == "contact"] | order(_createdAt desc) {
+  *[_type == "siteSettings"] | order(_createdAt desc) {
     email,
     phone,
     phoneIntl,
@@ -24,6 +24,10 @@ export const CONTACT_QUERY = `
     mailingAddress,
     mapUrl,
     mapEmbed,
+    footerTagline,
+    socialLinks,
+    siteName,
+    siteUrl,
   }
 `;
 
@@ -38,7 +42,7 @@ export const SERVICES_QUERY = `
 `;
 
 export const TIMELINE_QUERY = `
-  *[_type == "timeline"] | order(year asc) {
+  *[_type == "timelineEntry"] | order(sortOrder asc) {
     year,
     title,
     desc,
@@ -55,9 +59,9 @@ export const AWARDS_QUERY = `
 `;
 
 export const FAQS_QUERY = `
-  *[_type == "faq"] | order(_createdAt desc) {
-    q,
-    a,
+  *[_type == "faqItem"] | order(_createdAt asc) {
+    question,
+    "answer": pt::text(answer),
   }
 `;
 
@@ -106,7 +110,7 @@ export const FOUNDERQUOTE_QUERY = `
 `;
 
 export const VALUEMARQUEE_QUERY = `
-  *[_type == "valueMarquee"] | order(_createdAt desc) [0] {
+  *[_type in ["marqueeSection", "valueMarquee"]] | order(_updatedAt desc) [0] {
     items,
   }
 `;

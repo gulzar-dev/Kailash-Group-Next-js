@@ -1,5 +1,6 @@
 import { LegalView } from "@/components/LegalView";
 import { buildMetadata } from "@/lib/seo";
+import { getContact } from "@/lib/data";
 
 const TITLES = {
   privacy: "Privacy Policy",
@@ -33,5 +34,6 @@ export async function generateMetadata({ params }) {
 
 export default async function LegalPage({ params }) {
   const { slug } = await params;
-  return <LegalView slug={slug} />;
+  const contact = await getContact();
+  return <LegalView slug={slug} contact={contact} />;
 }

@@ -1,6 +1,6 @@
 import { CompanyView } from "@/components/CompanyView";
 import { buildMetadata } from "@/lib/seo";
-import { getCompanyBySlug } from "@/lib/data";
+import { getCompanyBySlug, getContact } from "@/lib/data";
 
 const SEO = {
   "kailash-lawyers": {
@@ -38,9 +38,10 @@ export async function generateMetadata({ params }) {
 export default async function CompanyPage({ params }) {
   const { slug } = await params;
   const company = await getCompanyBySlug(slug);
+  const contact = await getContact();
 
   if (!company) {
-    return <CompanyView slug={slug} />;
+    return <CompanyView slug={slug} contact={contact} />;
   }
 
   return (
@@ -51,7 +52,7 @@ export default async function CompanyPage({ params }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "LegalService", name: company.name, url: company.website || `https://kailashgroup.com.au/company/${slug}`, image: company.image, address: { "@type": "PostalAddress", streetAddress: "Suite 1, Level 2, 60 Phillip Street", addressLocality: "Parramatta", addressRegion: "NSW", postalCode: "2150", addressCountry: "AU" }, telephone: "+61 2 9633 4233" }) }}
         />
       )}
-      <CompanyView slug={slug} company={company} />
+      <CompanyView slug={slug} company={company} contact={contact} />
     </>
   );
 }

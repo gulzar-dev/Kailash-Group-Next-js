@@ -8,7 +8,7 @@ import { Footer } from "@/components/Footer";
 import { NavySeparator } from "@/components/NavySeparator";
 import { MaskLines, Reveal } from "@/components/Reveal";
 
-export function AwardsView({ awardPages = [] }) {
+export function AwardsView({ awardPages = [], contact }) {
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   // Lightbox: { companyKey, index } of the certificate being viewed
@@ -237,7 +237,7 @@ export function AwardsView({ awardPages = [] }) {
       </section>
 
       <NavySeparator testId="awards-cta-footer-separator" />
-      <Footer />
+      <Footer contact={contact} />
     </main>
   );
 }
