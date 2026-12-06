@@ -176,9 +176,13 @@ import {
   ALL_AWARDPAGES_QUERY,
 } from "@/lib/queries";
 
+const toImg = (item) => item.imageUrl || (typeof item.image === "string" ? item.image : "");
+
 export const getCompanies = async () => {
   const data = await sanityFetch(COMPANY_QUERY);
-  return Array.isArray(data) && data.length ? data : COMPANIES;
+  return Array.isArray(data) && data.length
+    ? data.map((c) => ({ ...c, image: toImg(c), practice: Array.isArray(c.practice) ? c.practice : [], body: c.body ?? "" }))
+    : COMPANIES;
 };
 
 export const getContact = async () => {
@@ -188,7 +192,7 @@ export const getContact = async () => {
 
 export const getServices = async () => {
   const data = await sanityFetch(SERVICES_QUERY);
-  return Array.isArray(data) && data.length ? data : SERVICES;
+  return Array.isArray(data) && data.length ? data.map((svc) => ({ ...svc, image: toImg(svc) })) : SERVICES;
 };
 
 export const getTimeline = async () => {
@@ -208,12 +212,15 @@ export const getFaqs = async () => {
 
 export const getCommunity = async () => {
   const data = await sanityFetch(COMMUNITY_QUERY);
-  return Array.isArray(data) && data.length ? data : COMMUNITY;
+  return Array.isArray(data) && data.length ? data.map((c) => ({ ...c, image: toImg(c) })) : COMMUNITY;
 };
 
 export const getHero = async () => {
   const data = await sanityFetch(HERO_QUERY);
-  return Array.isArray(data) && data.length ? data : HERO;
+  if (data && data.heading1) {
+    return { ...data, backgroundImage: data.backgroundImageUrl || (typeof data.backgroundImage === "string" ? data.backgroundImage : "") };
+  }
+  return HERO;
 };
 
 export const getFounderQuote = async () => {
@@ -229,7 +236,7 @@ export const getValueMarquee = async () => {
 
 export const getAwardPage = async () => {
   const data = await sanityFetch(AWARDPAGE_QUERY);
-  return data ? data : AWARDPAGE_FALLBACK;
+  return data ? { ...data, items: Array.isArray(data.items) ? data.items : [] } : AWARDPAGE_FALLBACK;
 };
 
 export const getCompanyBySlug = async (slug) => {
@@ -239,7 +246,7 @@ export const getCompanyBySlug = async (slug) => {
       ...data,
       practice: Array.isArray(data.practice) ? data.practice : (data.practice ? [data.practice] : []),
       body: data.body ?? '',
-      image: data.imageUrl || data.image || "",
+      image: data.imageUrl || (typeof data.image === "string" ? data.image : ""),
     };
   }
   return COMPANIES.find(c => c.slug === slug) || null;
@@ -247,7 +254,7 @@ export const getCompanyBySlug = async (slug) => {
 
 export const getTeamMembers = async () => {
   const data = await sanityFetch(TEAMMEMBER_QUERY);
-  return Array.isArray(data) && data.length ? data : TEAM_MEMBERS_FALLBACK;
+  return Array.isArray(data) && data.length ? data.map((m) => ({ ...m, image: toImg(m) })) : TEAM_MEMBERS_FALLBACK;
 };
 
 export const getAboutValues = async () => {
@@ -257,7 +264,9 @@ export const getAboutValues = async () => {
 
 export const getAwardPages = async () => {
   const data = await sanityFetch(ALL_AWARDPAGES_QUERY);
-  return Array.isArray(data) && data.length ? data : AWARD_PAGES_FALLBACK;
+  return Array.isArray(data) && data.length
+    ? data.map((page) => ({ ...page, items: Array.isArray(page.items) ? page.items : [] }))
+    : AWARD_PAGES_FALLBACK;
 };
 
 // ---- Sanity type fallbacks (hardcoded defaults used when Sanity is empty/unavailable) ----

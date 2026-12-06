@@ -16,7 +16,7 @@ export const Community = ({ community = COMMUNITY }) => (
       </div>
 
       <div className="grid md:grid-cols-3 gap-6">
-        {COMMUNITY.map((c, i) => (
+        {community.map((c, i) => (
           <Reveal key={c.title} delay={i * 0.12}>
             <motion.div
               whileHover={{ y: -10 }}

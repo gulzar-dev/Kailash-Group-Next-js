@@ -6,7 +6,7 @@ import service from "./service";
 import timeline from "./timeline";
 import award from "./award";
 import faq from "./faq";
-import community from "./community";
+import communityPartner from "./communityPartner";
 import image from "./image";
 import hero from "./hero";
 import founderQuote from "./founderQuote";
@@ -26,7 +26,7 @@ export const sanitySchema = {
     timeline,
     award,
     faq,
-    community,
+    communityPartner,
     image,
     hero,
     founderQuote,
