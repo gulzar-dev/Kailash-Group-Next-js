@@ -1,0 +1,17 @@
+{
+  "name": "kailash-group-sanity",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy"
+  },
+  "dependencies": {
+    "sanity": "6.15.0",
+    "styled-components": "^6.7.0"
+  },
+  "devDependencies": {
+    "@sanity/cli": "8.11.0"
+  }
+}
