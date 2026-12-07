@@ -183,6 +183,7 @@ import {
   NAVIGATION_QUERY,
   EMAILTEMPLATE_QUERY,
   LLMSCONTENT_QUERY,
+  SEOMETADATA_QUERY,
 } from "@/lib/queries";
 
 const toImg = (item) => item.imageUrl || (typeof item.image === "string" ? item.image : "");
@@ -248,7 +249,7 @@ export const getHero = async () => {
 
 export const getFounderQuote = async () => {
   const data = await sanityFetch(FOUNDERQUOTE_QUERY);
-  return data ? data : FOUNDERQUOTE_FALLBACK;
+  return data ? { ...data, image: data.imageUrl || (typeof data.image === "string" ? data.image : "") } : FOUNDERQUOTE_FALLBACK;
 };
 
 export const getValueMarquee = async () => {
@@ -273,6 +274,16 @@ export const getEmailTemplate = async () => (await sanityFetch(EMAILTEMPLATE_QUE
 
 export const getLlmsContent = async () => (await sanityFetch(LLMSCONTENT_QUERY)) || null;
 
+export const getSeoForPage = async (page) => {
+  const data = await sanityFetch(SEOMETADATA_QUERY, { page });
+  if (!data) return null;
+  return {
+    title: data.title || null,
+    description: data.description || null,
+    ogImageUrl: data.ogImageUrl || (typeof data.ogImage === "string" ? data.ogImage : null),
+  };
+};
+
 export const getNavigation = async () => {
   const data = await sanityFetch(NAVIGATION_QUERY);
   if (data && Array.isArray(data.items) && data.items.length) {
@@ -291,7 +302,9 @@ export const getNavigation = async () => {
 
 export const getAwardPage = async () => {
   const data = await sanityFetch(AWARDPAGE_QUERY);
-  return data ? { ...data, items: Array.isArray(data.items) ? data.items : [] } : AWARDPAGE_FALLBACK;
+  if (!data) return AWARDPAGE_FALLBACK;
+  const items = Array.isArray(data.items) ? data.items.map((item) => ({ ...item, image: item.imageUrl || (typeof item.image === "string" ? item.image : "") })) : [];
+  return { ...data, items };
 };
 
 export const getCompanyBySlug = async (slug) => {
@@ -320,7 +333,10 @@ export const getAboutValues = async () => {
 export const getAwardPages = async () => {
   const data = await sanityFetch(ALL_AWARDPAGES_QUERY);
   return Array.isArray(data) && data.length
-    ? data.map((page) => ({ ...page, items: Array.isArray(page.items) ? page.items : [] }))
+    ? data.map((page) => ({
+        ...page,
+        items: Array.isArray(page.items) ? page.items.map((item) => ({ ...item, image: item.imageUrl || (typeof item.image === "string" ? item.image : "") })) : [],
+      }))
     : AWARD_PAGES_FALLBACK;
 };
 

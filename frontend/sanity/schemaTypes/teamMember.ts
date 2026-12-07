@@ -8,7 +8,7 @@ export default defineType({
     { name: "name", type: "string", title: "Name" },
     { name: "role", type: "string", title: "Role" },
     { name: "initials", type: "string", title: "Initials" },
-    { name: "image", type: "string", title: "Image URL" },
+    { name: "image", type: "image", title: "Image" },
     { name: "color", type: "string", title: "Accent Color" },
     { name: "order", type: "number", title: "Order" },
   ],

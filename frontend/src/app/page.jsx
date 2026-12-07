@@ -17,15 +17,18 @@ import {
   getCommunitySection,
   getFaqSection,
   getContactSection,
+  getSeoForPage,
 } from "@/lib/data";
 
 export const revalidate = 0;
 
 export async function generateMetadata() {
+  const seo = await getSeoForPage("home");
   return buildMetadata({
     path: "/",
-    title: "Kailash Group | Legal, Property Investment & Development",
-    description: "Legal advisor, research-led property investment and low-rise development from one Australian group. Serving clients nationwide from Parramatta, NSW.",
+    title: seo?.title || "Kailash Group | Legal, Property Investment & Development",
+    description: seo?.description || "Legal advisor, research-led property investment and low-rise development from one Australian group. Serving clients nationwide from Parramatta, NSW.",
+    image: seo?.ogImageUrl || undefined,
   });
 }
 

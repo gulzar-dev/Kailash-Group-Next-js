@@ -1,11 +1,16 @@
 import { AwardsView } from "@/components/AwardsView";
-import { getAwardPages, getContact } from "@/lib/data";
+import { buildMetadata } from "@/lib/seo";
+import { getAwardPages, getContact, getSeoForPage } from "@/lib/data";
 
-export const metadata = {
-  title: "Awards & Recognition, Kailash Group",
-  description:
-    "Awards and recognition earned by Kailash Group companies, Kailash Lawyers & Consultants, Koala Invest and Kuber Projects.",
-};
+export async function generateMetadata() {
+  const seo = await getSeoForPage("awards");
+  return buildMetadata({
+    path: "/awards",
+    title: seo?.title || "Awards & Recognition, Kailash Group",
+    description: seo?.description || "Awards and recognition earned by Kailash Group companies, Kailash Lawyers & Consultants, Koala Invest and Kuber Projects.",
+    image: seo?.ogImageUrl || undefined,
+  });
+}
 
 export default async function AwardsPage() {
   let awardPages = [];

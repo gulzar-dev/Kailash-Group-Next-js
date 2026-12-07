@@ -108,6 +108,7 @@ export const FOUNDERQUOTE_QUERY = `
     quote,
     author,
     role,
+    "imageUrl": image.asset->url,
     image,
   }
 `;
@@ -124,7 +125,13 @@ export const AWARDPAGE_QUERY = `
     name,
     color,
     frame,
-    items,
+    items[] {
+      year,
+      title,
+      note,
+      "imageUrl": image.asset->url,
+      image,
+    },
   }
 `;
 
@@ -173,7 +180,13 @@ export const ALL_AWARDPAGES_QUERY = `
     name,
     color,
     frame,
-    items,
+    items[] {
+      year,
+      title,
+      note,
+      "imageUrl": image.asset->url,
+      image,
+    },
   }
 `;
 
@@ -253,5 +266,14 @@ export const LLMSCONTENT_QUERY = `
     introText,
     founderText,
     companies,
+  }
+`;
+export const SEOMETADATA_QUERY = `
+  *[_type == "seoMetadata" && page == $page][0] {
+    page,
+    title,
+    description,
+    "ogImageUrl": ogImage.asset->url,
+    ogImage,
   }
 `;

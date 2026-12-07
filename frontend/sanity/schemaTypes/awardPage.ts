@@ -20,7 +20,7 @@ export default defineType({
             { name: "year", type: "string", title: "Year" },
             { name: "title", type: "string", title: "Title" },
             { name: "note", type: "string", title: "Note" },
-            { name: "image", type: "string", title: "Image URL" },
+            { name: "image", type: "image", title: "Image" },
           ],
         },
       ],

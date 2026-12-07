@@ -18,6 +18,7 @@ import marqueeSection from "./marqueeSection";
 import timelineEntry from "./timelineEntry";
 import faqItem from "./faqItem";
 import communityPartner from "./communityPartner";
+import community from "./community";
 import award from "./award";
 import emailTemplate from "./emailTemplate";
 import llmsContent from "./llmsContent";
@@ -50,6 +51,7 @@ export const sanitySchema = {
     timelineEntry,
     faqItem,
     communityPartner,
+    community,
     award,
     emailTemplate,
     llmsContent,

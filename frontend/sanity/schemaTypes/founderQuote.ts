@@ -8,6 +8,6 @@ export default defineType({
     { name: "quote", type: "text", title: "Quote" },
     { name: "author", type: "string", title: "Author" },
     { name: "role", type: "string", title: "Role" },
-    { name: "image", type: "string", title: "Image URL" },
+    { name: "image", type: "image", title: "Image" },
   ],
 });
