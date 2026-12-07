@@ -90,26 +90,6 @@ export default defineType({
       "title": "Footer Logo"
     },
     {
-      "of": [
-        {
-          "fields": [
-            {
-              "name": "label",
-              "type": "string"
-            },
-            {
-              "name": "url",
-              "type": "url",
-              "title": "URL"
-            }
-          ],
-          "type": "object"
-        }
-      ],
-      "name": "socialLinks",
-      "type": "array"
-    },
-    {
       "name": "footerTagline",
       "type": "text"
     }

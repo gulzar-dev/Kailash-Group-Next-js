@@ -7,7 +7,6 @@ export const COMPANY_QUERY = `
     intro,
     practice,
     "body": pt::text(body),
-    accent,
     "imageUrl": image.asset->url,
     image,
     website,
@@ -25,7 +24,6 @@ export const CONTACT_QUERY = `
     mapUrl,
     mapEmbed,
     footerTagline,
-    socialLinks,
     siteName,
     siteUrl,
     "logoHeaderUrl": logoHeader.asset->url,
@@ -46,7 +44,7 @@ export const SERVICES_QUERY = `
 `;
 
 export const TIMELINE_QUERY = `
-  *[_type == "timeline"] | order(year asc) {
+  *[_type == "timeline"] | order(year asc, _id asc) {
     year,
     title,
     desc,
@@ -114,7 +112,7 @@ export const FOUNDERQUOTE_QUERY = `
 `;
 
 export const VALUEMARQUEE_QUERY = `
-  *[_type in ["marqueeSection", "valueMarquee"]] | order(_updatedAt desc) [0] {
+  *[_type == "marqueeSection"] | order(_createdAt desc) [0] {
     items,
   }
 `;
@@ -145,7 +143,6 @@ export const COMPANY_BY_SLUG_QUERY = `
     intro,
     practice,
     "body": pt::text(body),
-    accent,
     "imageUrl": image.asset->url,
     image,
     website,
@@ -203,7 +200,6 @@ export const ECOSYSTEMSECTION_QUERY = `
 export const SERVICESSECTION_QUERY = `
   *[_type == "servicesSection"] | order(_createdAt desc) [0] {
     heading,
-    subheading,
   }
 `;
 

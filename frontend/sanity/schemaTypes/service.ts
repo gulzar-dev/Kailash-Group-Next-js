@@ -24,15 +24,6 @@ export default defineType({
       },
       "name": "image",
       "type": "image"
-    },
-    {
-      "to": [
-        {
-          "type": "company"
-        }
-      ],
-      "name": "company",
-      "type": "reference"
     }
   ]
 });

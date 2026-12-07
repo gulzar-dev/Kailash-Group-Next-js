@@ -98,11 +98,6 @@ export default defineType({
       "type": "array"
     },
     {
-      "name": "accent",
-      "type": "string",
-      "title": "Accent Color (hex)"
-    },
-    {
       "options": {
         "hotspot": true
       },
