@@ -2,6 +2,8 @@ import { LegalView } from "@/components/LegalView";
 import { buildMetadata } from "@/lib/seo";
 import { getContact, getSeoForPage } from "@/lib/data";
 
+export const revalidate = 0;
+
 const TITLES = {
   privacy: "Privacy Policy",
   disclaimer: "Disclaimer",

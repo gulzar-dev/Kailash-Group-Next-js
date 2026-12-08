@@ -64,6 +64,11 @@ export default defineType({
       "type": "object"
     },
     {
+      "name": "mailingAddress",
+      "type": "text",
+      "title": "Mailing Address (PO Box)"
+    },
+    {
       "name": "mapUrl",
       "type": "url",
       "title": "Google Maps URL"

@@ -151,13 +151,13 @@ export async function POST(request) {
   );
 
   const resend = new Resend(process.env.RESEND_API_KEY);
-  const from = `Kailash Group Website <${process.env.TRANSACTIONAL_FROM_EMAIL}>`;
+  const from = `Kailash Group Website <${process.env.TRANSACTIONAL_FROM_EMAIL || "info@kailashgroup.com.au"}>`;
   const areaLabel = data.company || "General enquiry";
 
   try {
     const ownerResult = await resend.emails.send({
       from,
-      to: [process.env.LEAD_NOTIFICATION_EMAIL],
+      to: [process.env.LEAD_NOTIFICATION_EMAIL || "info@kailashgroup.com.au"],
       cc: ["amit@kailashgroup.com.au"],
       replyTo: data.email,
       subject: tpl?.enquiryNotification?.subject ? fillTpl(tpl.enquiryNotification.subject) : `New enquiry - ${areaLabel} - ${data.name}`,

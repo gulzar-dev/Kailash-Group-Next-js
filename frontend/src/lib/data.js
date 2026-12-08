@@ -294,6 +294,7 @@ export const getNavigation = async () => {
         to: it.href,
         isDropdown: !!it.isDropdown,
         isPage: typeof it.href === "string" && it.href.startsWith("/"),
+        children: Array.isArray(it.children) ? it.children.map((ch) => ({ label: ch.label, href: ch.href })) : [],
       }));
     return { items, ctaText: data.ctaText || "Contact Us", ctaLink: data.ctaLink || "#contact" };
   }

@@ -2,6 +2,8 @@ import { AboutView } from "@/components/AboutView";
 import { buildMetadata } from "@/lib/seo";
 import { getTeamMembers, getAboutValues, getTimeline, getContact, getSeoForPage } from "@/lib/data";
 
+export const revalidate = 0;
+
 export async function generateMetadata() {
   const seo = await getSeoForPage("about");
   return buildMetadata({

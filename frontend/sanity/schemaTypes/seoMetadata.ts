@@ -10,15 +10,23 @@ export default defineType({
         "list": [
           {
             "title": "Homepage",
-            "value": "/"
+            "value": "home"
           },
           {
             "title": "About",
-            "value": "/about"
+            "value": "about"
           },
           {
             "title": "Awards",
-            "value": "/awards"
+            "value": "awards"
+          },
+          {
+            "title": "Legal - Privacy Policy",
+            "value": "legal/privacy"
+          },
+          {
+            "title": "Legal - Disclaimer",
+            "value": "legal/disclaimer"
           }
         ],
         "layout": "radio"

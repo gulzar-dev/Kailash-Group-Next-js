@@ -152,13 +152,14 @@ export const COMPANY_BY_SLUG_QUERY = `
 
 // Team member and about-value queries (new types)
 export const TEAMMEMBER_QUERY = `
-  *[_type == "teamMember"] | order(name asc) {
+  *[_type == "teamMember"] | order(order asc, name asc) {
     name,
     role,
     initials,
     "imageUrl": image.asset->url,
     image,
     color,
+    order,
   }
 `;
 

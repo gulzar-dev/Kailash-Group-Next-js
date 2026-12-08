@@ -2,6 +2,8 @@ import { AwardsView } from "@/components/AwardsView";
 import { buildMetadata } from "@/lib/seo";
 import { getAwardPages, getContact, getSeoForPage } from "@/lib/data";
 
+export const revalidate = 0;
+
 export async function generateMetadata() {
   const seo = await getSeoForPage("awards");
   return buildMetadata({

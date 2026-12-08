@@ -2,6 +2,8 @@ import { CompanyView } from "@/components/CompanyView";
 import { buildMetadata } from "@/lib/seo";
 import { getCompanyBySlug, getContact } from "@/lib/data";
 
+export const revalidate = 0;
+
 const SEO = {
   "kailash-lawyers": {
     title: "Property & Commercial Lawyers Australia | Kailash Lawyers & Consultants",
