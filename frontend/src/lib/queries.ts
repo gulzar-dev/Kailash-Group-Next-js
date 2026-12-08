@@ -6,7 +6,7 @@ export const COMPANY_QUERY = `
     tagline,
     intro,
     practice,
-    "body": pt::text(body),
+    body,
     "imageUrl": image.asset->url,
     image,
     website,
@@ -63,7 +63,7 @@ export const AWARDS_QUERY = `
 export const FAQS_QUERY = `
   *[_type == "faqItem"] | order(_createdAt asc) {
     question,
-    "answer": pt::text(answer),
+    answer,
   }
 `;
 
@@ -142,7 +142,7 @@ export const COMPANY_BY_SLUG_QUERY = `
     tagline,
     intro,
     practice,
-    "body": pt::text(body),
+    body,
     "imageUrl": image.asset->url,
     image,
     website,
@@ -272,5 +272,17 @@ export const SEOMETADATA_QUERY = `
     description,
     "ogImageUrl": ogImage.asset->url,
     ogImage,
+  }
+`;
+
+export const AWARDSSECTION_QUERY = `
+  *[_type == "awardsSection"] | order(_createdAt desc) [0] {
+    heading,
+    "showcaseImageUrl": showcaseImage.asset->url,
+    showcaseImage,
+    showcaseImageAlt,
+    "pageHeroImageUrl": pageHeroImage.asset->url,
+    pageHeroImage,
+    pageHeroImageAlt,
   }
 `;

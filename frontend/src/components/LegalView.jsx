@@ -214,6 +214,14 @@ const CONTENT = {
 
 export function LegalView({ slug, contact }) {
   const doc = CONTENT[slug];
+  const liveBlocks = [
+    `Kailash Group (General) — Phone: ${contact?.phone || CONTACT.phone} — Street Address: ${contact?.address || CONTACT.address} — Mailing Address: ${contact?.mailingAddress || CONTACT.mailingAddress}`,
+    `Kailash Lawyers and Consultants (Legal services) — Phone: ${contact?.phone || CONTACT.phone} — Street Address: ${contact?.address || CONTACT.address} — Mailing Address: ${contact?.mailingAddress || CONTACT.mailingAddress}`,
+    `Koala Invest (Real estate services) — Phone: ${contact?.phone || CONTACT.phone} — Street Address: ${contact?.address || CONTACT.address} — Mailing Address: ${contact?.mailingAddress || CONTACT.mailingAddress}`,
+    `Kuber Projects (Projects / development) — Phone: ${contact?.phone || CONTACT.phone} — Street Address: ${contact?.address || CONTACT.address} — Mailing Address: ${contact?.mailingAddress || CONTACT.mailingAddress}`,
+  ];
+  const swapBlocks = (arr) => (arr || []).map((x) => { const i = CONTACT_BLOCKS.indexOf(x); return i >= 0 ? liveBlocks[i] : x; });
+  const sections = doc ? doc.sections.map((s) => ({ ...s, p: swapBlocks(s.p), after: swapBlocks(s.after) })) : [];
   useEffect(() => { window.scrollTo(0, 0); }, [slug]);
 
   if (!doc) {
@@ -240,7 +248,7 @@ export function LegalView({ slug, contact }) {
       </section>
       <section className="bg-white pb-24">
         <div className="max-w-3xl mx-auto px-6 sm:px-12 space-y-10">
-          {doc.sections.map((s, i) => (
+          {sections.map((s, i) => (
             <div key={i} data-testid={`legal-section-${i}`}>
               <h2 className="font-display font-semibold text-2xl text-[#0A2540] mb-4">{s.h}</h2>
               {(s.p || []).map((p, j) => (

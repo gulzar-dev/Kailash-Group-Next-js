@@ -16,6 +16,7 @@ import {
   getAboutSection,
   getCommunitySection,
   getFaqSection,
+  getAwardsSection,
   getContactSection,
   getSeoForPage,
 } from "@/lib/data";
@@ -48,6 +49,7 @@ export default async function HomePage() {
   const aboutSection = await getAboutSection();
   const communitySection = await getCommunitySection();
   const faqSection = await getFaqSection();
+  const awardsSection = await getAwardsSection();
   const contactSection = await getContactSection();
 
   return (
@@ -68,6 +70,7 @@ export default async function HomePage() {
       communitySection={communitySection}
       faqSection={faqSection}
       contactSection={contactSection}
+      awardsSection={awardsSection}
     />
   );
 }

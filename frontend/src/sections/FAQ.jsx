@@ -1,6 +1,7 @@
 "use client";
 
 import { Reveal } from "@/components/Reveal";
+import { PortableText } from "@/components/PortableText";
 import { FAQS } from "@/lib/data";
 import { faqPageJsonLd } from "@/lib/jsonld";
 
@@ -30,7 +31,7 @@ export const FAQ = ({ faqs = FAQS, section }) => (
                   +
                 </span>
               </summary>
-              <p className="mt-3 text-[#475569] font-light leading-relaxed">{f.a}</p>
+              <div className="mt-3 text-[#475569] font-light leading-relaxed space-y-3"><PortableText value={f.a} /></div>
             </details>
           </Reveal>
         ))}

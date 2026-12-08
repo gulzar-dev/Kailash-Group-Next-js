@@ -52,12 +52,14 @@ export const legalServiceJsonLd = () => ({
   sameAs: ["https://www.kailash.com.au/", CONTACT.mapUrl],
 });
 
+const blocksToText = (v) => typeof v === "string" ? v : (Array.isArray(v) ? v.map((b) => (b.children || []).map((c) => c.text || "").join("")).join("\n") : "");
+
 export const faqPageJsonLd = (faqs) => ({
   "@context": "https://schema.org",
   "@type": "FAQPage",
   mainEntity: faqs.map((f) => ({
     "@type": "Question",
     name: f.q,
-    acceptedAnswer: { "@type": "Answer", text: f.a },
+    acceptedAnswer: { "@type": "Answer", text: blocksToText(f.a) },
   })),
 });

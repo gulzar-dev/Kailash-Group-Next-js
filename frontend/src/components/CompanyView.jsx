@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft, ArrowUpRight, Check, ExternalLink } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { MaskLines, Reveal } from "@/components/Reveal";
+import { PortableText } from "@/components/PortableText";
 import { COMPANIES } from "@/lib/data";
 
 export function CompanyView({ slug, company: companyProp, contact }) {
@@ -51,7 +52,7 @@ export function CompanyView({ slug, company: companyProp, contact }) {
         <div className="max-w-[1400px] mx-auto px-6 sm:px-12 grid lg:grid-cols-2 gap-16">
           <Reveal>
             <p className="font-display text-2xl sm:text-3xl font-light text-[#0A2540] leading-snug">{company.intro}</p>
-            <p className="mt-8 text-lg text-[#475569] font-light leading-relaxed">{company.body}</p>
+            <div className="mt-8 text-lg text-[#475569] font-light leading-relaxed space-y-4"><PortableText value={company.body} /></div>
             <Link href="/#contact" className="mt-10 inline-flex btn-gold px-8 py-4 text-sm items-center gap-2">
               Enquire Now <ArrowUpRight size={18} />
             </Link>

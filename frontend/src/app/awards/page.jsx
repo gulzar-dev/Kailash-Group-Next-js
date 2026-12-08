@@ -1,6 +1,6 @@
 import { AwardsView } from "@/components/AwardsView";
 import { buildMetadata } from "@/lib/seo";
-import { getAwardPages, getContact, getSeoForPage } from "@/lib/data";
+import { getAwardPages, getContact, getSeoForPage, getAwardsSection } from "@/lib/data";
 
 export const revalidate = 0;
 
@@ -22,5 +22,6 @@ export default async function AwardsPage() {
     console.error("Error fetching awardPages:", e);
   }
   const contact = await getContact();
-  return <AwardsView awardPages={awardPages} contact={contact} />;
+  const awardsSection = await getAwardsSection();
+  return <AwardsView awardPages={awardPages} contact={contact} awardsSection={awardsSection} />;
 }

@@ -26,6 +26,7 @@ export function HomeClient({
   founderQuote = FOUNDERQUOTE_FALLBACK,
   valueMarquee = VALUEMARQUEE_FALLBACK,
   awardPage = AWARDPAGE_FALLBACK,
+  awardsSection,
   ecosystemSection,
   servicesSection,
   aboutSection,
@@ -51,7 +52,7 @@ export function HomeClient({
       <Ecosystem companies={companies} section={ecosystemSection} />
       <Services services={services} section={servicesSection} />
       <About timeline={timeline} section={aboutSection} />
-      <Awards awards={awards} />
+      <Awards awards={awards} section={awardsSection} />
       <FounderQuote founderQuote={founderQuote} />
       <Community community={community} section={communitySection} />
       <FAQ faqs={faqs} section={faqSection} />

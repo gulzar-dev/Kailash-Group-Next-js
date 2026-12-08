@@ -184,6 +184,7 @@ import {
   EMAILTEMPLATE_QUERY,
   LLMSCONTENT_QUERY,
   SEOMETADATA_QUERY,
+  AWARDSSECTION_QUERY,
 } from "@/lib/queries";
 
 const toImg = (item) => item.imageUrl || (typeof item.image === "string" ? item.image : "");
@@ -281,6 +282,16 @@ export const getSeoForPage = async (page) => {
     title: data.title || null,
     description: data.description || null,
     ogImageUrl: data.ogImageUrl || (typeof data.ogImage === "string" ? data.ogImage : null),
+  };
+};
+
+export const getAwardsSection = async () => {
+  const data = await sanityFetch(AWARDSSECTION_QUERY);
+  if (!data) return null;
+  return {
+    ...data,
+    showcaseImage: data.showcaseImageUrl || (typeof data.showcaseImage === "string" ? data.showcaseImage : ""),
+    pageHeroImage: data.pageHeroImageUrl || (typeof data.pageHeroImage === "string" ? data.pageHeroImage : ""),
   };
 };
 

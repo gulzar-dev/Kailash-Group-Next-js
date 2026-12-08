@@ -23,6 +23,7 @@ export const structure: StructureResolver = (S) => {
         documents("aboutSection", "About section and founder portrait"),
         documents("timeline", "Journey timeline"),
         documents("founderQuote", "Founder quote and photo"),
+        documents("awardsSection", "Awards showcase heading and images"),
         documents("communitySection", "Community section heading"),
         documents("community", "Community cards and images"),
         documents("faqSection", "FAQ section heading"),

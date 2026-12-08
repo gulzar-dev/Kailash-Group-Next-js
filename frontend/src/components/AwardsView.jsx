@@ -70,7 +70,7 @@ const NOTE_VERB = {
 const awardSentence = (companyName, item) =>
   `${companyName} ${NOTE_VERB[item.note] || "was recognised for"} ${item.title} in ${item.year}.`;
 
-export function AwardsView({ awardPages, contact }) {
+export function AwardsView({ awardPages, contact, awardsSection }) {
   const awardData = Array.isArray(awardPages) && awardPages.length ? awardPages : COMPANY_AWARDS;
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
@@ -108,8 +108,8 @@ export function AwardsView({ awardPages, contact }) {
       <section className="relative min-h-[85vh] flex items-end overflow-hidden bg-[#0A2540]">
         <div className="absolute inset-0 -z-0">
           <img
-            src="/awards-group.png"
-            alt="Kailash Group team celebrating at the PropertyGuru Asia Property Awards Australia"
+            src={awardsSection?.pageHeroImage || "/awards-group.png"}
+            alt={awardsSection?.pageHeroImageAlt || "Kailash Group team celebrating at the PropertyGuru Asia Property Awards Australia"}
             className="w-full h-full object-cover opacity-95"
             style={{ objectPosition: "center 0%" }}
           />
