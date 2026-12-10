@@ -235,6 +235,7 @@ export const CONTACTSECTION_QUERY = `
     loadingText,
     successMessage,
     errorMessage,
+    areaOptions,
     contactCards,
   }
 `;

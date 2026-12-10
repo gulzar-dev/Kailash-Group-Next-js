@@ -106,6 +106,7 @@ export default defineType({
     },
     {
       "name": "website",
+      "title": "Visit Website Button Link",
       "type": "url"
     },
     {

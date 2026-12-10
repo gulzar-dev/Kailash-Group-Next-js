@@ -81,8 +81,7 @@ export const Contact = ({ siteSettings, companies = COMPANIES, contact = CONTACT
                 <input data-testid="contact-phone" className={inputCls} placeholder={labels.phoneLabel || "Phone"} value={form.phone} onChange={set("phone")} />
                 <select data-testid="contact-company" className={inputCls} value={form.company} onChange={set("company")}>
                   <option value="">{labels.areaLabel || "Area of interest"}</option>
-                  {companies.map((c) => <option key={c.slug} value={c.name}>{c.name}</option>)}
-                  <option value="General">General enquiry</option>
+                  {(section?.areaOptions?.length ? section.areaOptions : [...companies.map((c) => c.name), "General enquiry"]).map((opt) => <option key={opt} value={opt}>{opt}</option>)}
                 </select>
               </div>
               <textarea data-testid="contact-message" rows={5} className={inputCls + " resize-none"} placeholder={labels.messageLabel || "How can we help? *"} value={form.message} onChange={set("message")} />

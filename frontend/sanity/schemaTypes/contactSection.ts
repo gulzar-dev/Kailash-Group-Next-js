@@ -54,6 +54,17 @@ export default defineType({
       "type": "text"
     },
     {
+      "name": "areaOptions",
+      "type": "array",
+      "title": "Area Dropdown Options",
+      "description": "Options shown in the Area field on the contact form (one option per row).",
+      "of": [
+        {
+          "type": "string"
+        }
+      ]
+    },
+    {
       "of": [
         {
           "fields": [

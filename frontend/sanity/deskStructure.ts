@@ -27,6 +27,7 @@ export const structure: StructureResolver = (S) => {
         documents("marqueeSection", "Scrolling highlights"),
         documents("ecosystemSection", "Companies section heading"),
         documents("servicesSection", "Services section heading"),
+        documents("service", "Service cards", [{ field: "slug", direction: "asc" }]),
         documents("aboutSection", "About section and founder portrait"),
         documents("timeline", "Journey timeline", [{ field: "year", direction: "asc" }]),
         documents("founderQuote", "Founder quote and photo"),
@@ -37,9 +38,8 @@ export const structure: StructureResolver = (S) => {
         documents("faqItem", "Questions and answers", [{ field: "_createdAt", direction: "asc" }]),
         documents("contactSection", "Contact form text"),
       ]),
-      group("companies-services", "Companies and services", [
+      group("companies-services", "Companies", [
         documents("company", "Company pages", [{ field: "slug", direction: "asc" }]),
-        documents("service", "Service cards", [{ field: "slug", direction: "asc" }]),
       ]),
       group("about-awards", "About and awards pages", [
         documents("teamMember", "Team members and photos", [{ field: "order", direction: "asc" }]),
