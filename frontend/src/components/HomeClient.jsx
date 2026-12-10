@@ -12,20 +12,18 @@ import { Community } from "@/sections/Community";
 import { FAQ } from "@/sections/FAQ";
 import { Contact } from "@/sections/Contact";
 import { Footer } from "@/components/Footer";
-import { COMPANIES, CONTACT, SERVICES, TIMELINE, AWARDS, FAQS, COMMUNITY, HERO, FOUNDERQUOTE_FALLBACK, VALUEMARQUEE_FALLBACK, AWARDPAGE_FALLBACK } from "@/lib/data";
+import { COMPANIES, CONTACT, SERVICES, TIMELINE, FAQS, COMMUNITY, HERO, FOUNDERQUOTE_FALLBACK, VALUEMARQUEE_FALLBACK } from "@/lib/data";
 
 export function HomeClient({
   companies = COMPANIES,
   services = SERVICES,
   timeline = TIMELINE,
-  awards = AWARDS,
   faqs = FAQS,
   community = COMMUNITY,
   contact = CONTACT,
   hero = HERO,
   founderQuote = FOUNDERQUOTE_FALLBACK,
   valueMarquee = VALUEMARQUEE_FALLBACK,
-  awardPage = AWARDPAGE_FALLBACK,
   awardsSection,
   ecosystemSection,
   servicesSection,
@@ -52,7 +50,7 @@ export function HomeClient({
       <Ecosystem companies={companies} section={ecosystemSection} />
       <Services services={services} section={servicesSection} />
       <About timeline={timeline} section={aboutSection} />
-      <Awards awards={awards} section={awardsSection} />
+      <Awards section={awardsSection} />
       <FounderQuote founderQuote={founderQuote} />
       <Community community={community} section={communitySection} />
       <FAQ faqs={faqs} section={faqSection} />

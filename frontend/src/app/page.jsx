@@ -6,7 +6,6 @@ import {
   getContact,
   getServices,
   getTimeline,
-  getAwards,
   getFaqs,
   getCommunity,
   getFounderQuote,
@@ -39,7 +38,6 @@ export default async function HomePage() {
   const contact = await getContact();
   const services = await getServices();
   const timeline = await getTimeline();
-  const awards = await getAwards();
   const faqs = await getFaqs();
   const community = await getCommunity();
   const founderQuote = await getFounderQuote();
@@ -58,7 +56,6 @@ export default async function HomePage() {
       companies={companies}
       services={services}
       timeline={timeline}
-      awards={awards}
       faqs={faqs}
       community={community}
       contact={contact}

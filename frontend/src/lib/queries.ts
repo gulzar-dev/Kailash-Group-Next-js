@@ -51,15 +51,6 @@ export const TIMELINE_QUERY = `
   }
 `;
 
-export const AWARDS_QUERY = `
-  *[_type == "award"] | order(year desc) {
-    year,
-    title,
-    org,
-    sentence,
-  }
-`;
-
 export const FAQS_QUERY = `
   *[_type == "faqItem"] | order(_createdAt asc) {
     question,
@@ -117,22 +108,6 @@ export const VALUEMARQUEE_QUERY = `
   }
 `;
 
-export const AWARDPAGE_QUERY = `
-  *[_type == "awardPage"] | order(_createdAt desc) [0] {
-    key,
-    name,
-    color,
-    frame,
-    items[] {
-      year,
-      title,
-      note,
-      "imageUrl": image.asset->url,
-      image,
-    },
-  }
-`;
-
 // Company by slug
 export const COMPANY_BY_SLUG_QUERY = `
   *[_type == "company" && slug == $slug][0] {
@@ -182,6 +157,7 @@ export const ALL_AWARDPAGES_QUERY = `
       year,
       title,
       note,
+      sentence,
       "imageUrl": image.asset->url,
       image,
     },

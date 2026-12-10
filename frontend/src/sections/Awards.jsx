@@ -2,9 +2,8 @@
 
 import { motion } from "framer-motion";
 import { Reveal } from "../components/Reveal";
-import { AWARDS } from "@/lib/data";
 
-export const Awards = ({ awards = AWARDS, section }) => (
+export const Awards = ({ section }) => (
   <section id="awards" data-testid="awards-section" className="relative z-10 bg-white py-20 md:py-28 overflow-hidden">
     <div className="max-w-[1400px] mx-auto px-6 sm:px-12">
       <Reveal className="mb-10">

@@ -50,8 +50,7 @@ export const structure: StructureResolver = (S) => {
       ]),
       group("awards-page", "Awards page", [
         documents("awardsSection", "Awards showcase heading and images", undefined, "awardsSection-page"),
-        documents("awardPage", "Awards and certificates", [{ field: "name", direction: "asc" }]),
-        documents("award", "Award records", [{ field: "year", direction: "desc" }]),
+        documents("awardPage", "Company awards and certificates", [{ field: "name", direction: "asc" }]),
       ]),
       group("site-settings", "Navigation and contact details", [
         documents("navigation", "Website menu and button"),

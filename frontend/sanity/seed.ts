@@ -159,9 +159,7 @@ const AWARDS = [
   },
 ];
 
-AWARDS.forEach((a, i) => {
-  DOCS.push({ _type: "award", ...a, _key: `award-${i}` });
-});
+// Award records merged into Company Awards and Certificates (awardPage items) - no separate award docs.
 
 // FAQs
 const FAQS = [

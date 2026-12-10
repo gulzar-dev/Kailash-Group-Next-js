@@ -1,5 +1,5 @@
 import { SITE_URL } from "@/lib/seo";
-import { CONTACT, AWARDS, getLlmsContent, getAwards, getContact } from "@/lib/data";
+import { CONTACT, getLlmsContent, getAwardPages, getContact, awardSentenceText } from "@/lib/data";
 
 // Plain-text, factual company description for AI/LLM crawlers (GPTBot, PerplexityBot,
 // ClaudeBot, Google-Extended, etc). No marketing language — see llms.txt convention.
@@ -49,8 +49,10 @@ function buildLlmsTxt({ doc, awards, contact }) {
   lines.push("");
 
   lines.push("## Awards");
-  for (const a of awards) {
-    lines.push(`- ${a.sentence}`);
+  for (const co of awards) {
+    for (const item of co.items || []) {
+      lines.push(`- ${awardSentenceText(co.name, item)}`);
+    }
   }
   lines.push("");
 
@@ -71,8 +73,8 @@ function buildLlmsTxt({ doc, awards, contact }) {
 }
 
 export async function GET() {
-  const [doc, awardsData, contact] = await Promise.all([getLlmsContent(), getAwards(), getContact()]);
-  const awards = Array.isArray(awardsData) && awardsData.length ? awardsData : AWARDS;
+  const [doc, awardsData, contact] = await Promise.all([getLlmsContent(), getAwardPages(), getContact()]);
+  const awards = Array.isArray(awardsData) && awardsData.length ? awardsData : [];
   return new Response(buildLlmsTxt({ doc, awards, contact }), {
     headers: { "Content-Type": "text/plain; charset=utf-8" },
   });

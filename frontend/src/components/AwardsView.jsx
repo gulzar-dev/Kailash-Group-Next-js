@@ -7,71 +7,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Footer } from "@/components/Footer";
 import { NavySeparator } from "@/components/NavySeparator";
 import { MaskLines, Reveal } from "@/components/Reveal";
+import { AWARD_PAGES_FALLBACK, awardSentenceText } from "@/lib/data";
 
-const COMPANY_AWARDS = [
-  {
-    key: "kailash-lawyers",
-    name: "Kailash Lawyers & Consultants",
-    color: "#0A2540",
-    items: [
-      { year: "2021", title: "Parramatta Local Business Awards", note: "Winner", image: "/awards/kailash-lawyers-2021-local-business-winner.webp" },
-      { year: "2022", title: "Parramatta Local Business Awards, Outstanding Professional Services", note: "Finalist", image: "/awards/kailash-lawyers-2022-parramatta-finalist-landscape.jpg" },
-      { year: "2023", title: "Australian Small Business Champion Awards, Legal Services", note: "Finalist", image: "/awards/kailash-lawyers-2023-sbc-finalist.jpg" },
-      { year: "2025", title: "Australian Professionals Small Business Champion Awards, Legal Services", note: "Finalist", image: "/awards/kailash-lawyers-2025-sbc-finalist.jpg" },
-    ],
-  },
-  {
-    key: "koala-invest",
-    name: "Koala Invest",
-    color: "#1E4E8C",
-    items: [
-      { year: "2021", title: "Parramatta City Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2021-parramatta-finalist-landscape.jpg" },
-      { year: "2022", title: "Parramatta Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2022-parramatta-finalist-landscape.jpg" },
-      { year: "2023", title: "Australian Small Business Champion Awards", note: "Finalist", image: "/awards/koala-invest-2023-sbc-finalist.webp" },
-      { year: "2025", title: "Parramatta Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2025-parramatta-finalist-landscape.jpg" },
-      { year: "2026", title: "Parramatta Local Business Awards", note: "Finalist", image: "/awards/koala-invest-2026-parramatta-finalist-landscape.jpg" },
-    ],
-  },
-  {
-    key: "kuber-projects",
-    name: "Kuber Projects",
-    color: "#C6A15B",
-    frame: "aspect-[4/5]",
-    items: [
-      { year: "2025", title: "PropertyGuru Asia Property Awards (Australia), Best Breakthrough Developer", note: "Winner", image: "/awards/kuber-projects-2025-best-breakthrough-developer.webp" },
-      { year: "2025", title: "PropertyGuru Asia Property Awards (Australia), Best Housing Development (Western Australia), Kuber Villas, Mandurah", note: "Winner", image: "/awards/kuber-projects-2025-best-housing-development.webp" },
-      { year: "2025", title: "PropertyGuru Asia Property Awards (Australia), Best Investment Housing Development, Kuber Villas, Golden Bay", note: "Winner", image: "/awards/kuber-projects-2025-best-investment-housing-development.webp" },
-    ],
-  },
-  {
-    key: "notable-recognitions",
-    name: "Notable Recognitions",
-    color: "#B8912F",
-    items: [
-      { year: "2022", title: "NSW Volunteer of the Year Award", note: "Recognition", image: "/awards/notable-2022-nsw-volunteer.jpg" },
-      { year: "2025", title: "Certificate of Excellence", note: "Winner", image: "/awards/notable-2025-certificate-excellence.jpg" },
-      { year: "2026", title: "Certificate of Excellence", note: "Winner", image: "/awards/notable-2026-certificate-excellence.jpg" },
-    ],
-  },
-];
-
-// To add a new award: append an entry to the company's `items` (year, title, note, image in /public/awards).
-// Items are auto-sorted oldest -> newest, so order in the list doesn't matter; the grid wraps automatically.
-COMPANY_AWARDS.forEach((co) => {
-  co.items.sort((x, y) => Number(x.year) - Number(y.year));
-});
-
-const NOTE_VERB = {
-  Winner: "won",
-  Finalist: "was a finalist for",
-  Recognition: "was recognised for",
-};
-
-const awardSentence = (companyName, item) =>
-  `${companyName} ${NOTE_VERB[item.note] || "was recognised for"} ${item.title} in ${item.year}.`;
+// Awards/certificates are edited per company in Sanity (Studio > Awards page > Company awards and certificates).
 
 export function AwardsView({ awardPages, contact, awardsSection }) {
-  const awardData = Array.isArray(awardPages) && awardPages.length ? awardPages : COMPANY_AWARDS;
+  const awardData = Array.isArray(awardPages) && awardPages.length ? awardPages : AWARD_PAGES_FALLBACK;
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   // Lightbox: { companyKey, index } of the certificate being viewed
@@ -208,7 +149,7 @@ export function AwardsView({ awardPages, contact, awardsSection }) {
                               )}
                             </div>
                             <div className="mt-2 text-sm text-[#334155] leading-snug">{a.title}</div>
-                            <span className="sr-only">{awardSentence(co.name, a)}</span>
+                            <span className="sr-only">{awardSentenceText(co.name, a)}</span>
                           </div>
                         </li>
                       );

@@ -90,27 +90,6 @@ export const TIMELINE = [
   },
 ];
 
-export const AWARDS = [
-  {
-    year: "2023",
-    title: "Australian Small Business Champion Awards",
-    org: "Legal Services",
-    sentence: "Finalist recognition for legal services excellence.",
-  },
-  {
-    year: "2025",
-    title: "PropertyGuru Asia Property Awards",
-    org: "(Australia)",
-    sentence: "Winner - Best Breakthrough Developer and Housing Development awards.",
-  },
-  {
-    year: "2022",
-    title: "NSW Volunteer of the Year",
-    org: "NSW Government",
-    sentence: "Recognition for volunteer contributions.",
-  },
-];
-
 export const FAQS = [];
 
 export const COMMUNITY = [
@@ -163,13 +142,11 @@ import {
   CONTACT_QUERY,
   SERVICES_QUERY,
   TIMELINE_QUERY,
-  AWARDS_QUERY,
   FAQS_QUERY,
   COMMUNITY_QUERY,
   HERO_QUERY,
   FOUNDERQUOTE_QUERY,
   VALUEMARQUEE_QUERY,
-  AWARDPAGE_QUERY,
   COMPANY_BY_SLUG_QUERY,
   TEAMMEMBER_QUERY,
   ABOUTVALUE_QUERY,
@@ -222,11 +199,6 @@ export const getServices = async () => {
 export const getTimeline = async () => {
   const data = await sanityFetch(TIMELINE_QUERY);
   return Array.isArray(data) && data.length ? data : TIMELINE;
-};
-
-export const getAwards = async () => {
-  const data = await sanityFetch(AWARDS_QUERY);
-  return Array.isArray(data) && data.length ? data : AWARDS;
 };
 
 export const getFaqs = async () => {
@@ -319,13 +291,6 @@ export const getNavigation = async () => {
   return null;
 };
 
-export const getAwardPage = async () => {
-  const data = await sanityFetch(AWARDPAGE_QUERY);
-  if (!data) return AWARDPAGE_FALLBACK;
-  const items = Array.isArray(data.items) ? data.items.map((item) => ({ ...item, image: item.imageUrl || (typeof item.image === "string" ? item.image : "") })) : [];
-  return { ...data, items };
-};
-
 export const getCompanyBySlug = async (slug) => {
   const data = await sanityFetch(COMPANY_BY_SLUG_QUERY, { slug });
   if (data) {
@@ -349,12 +314,21 @@ export const getAboutValues = async () => {
   return Array.isArray(data) && data.length ? data : ABOUT_VALUES_FALLBACK;
 };
 
+export const AWARD_NOTE_VERB = {
+  Winner: "won",
+  Finalist: "was a finalist for",
+  Recognition: "was recognised for",
+};
+
+export const awardSentenceText = (companyName, item) =>
+  item?.sentence || `${companyName} ${AWARD_NOTE_VERB[item?.note] || "was recognised for"} ${item?.title} in ${item?.year}.`;
+
 export const getAwardPages = async () => {
   const data = await sanityFetch(ALL_AWARDPAGES_QUERY);
   return Array.isArray(data) && data.length
     ? data.map((page) => ({
         ...page,
-        items: Array.isArray(page.items) ? page.items.map((item) => ({ ...item, image: item.imageUrl || (typeof item.image === "string" ? item.image : "") })) : [],
+        items: (Array.isArray(page.items) ? page.items.map((item) => ({ ...item, image: item.imageUrl || (typeof item.image === "string" ? item.image : "") })) : []).sort((x, y) => Number(x.year) - Number(y.year)),
       }))
     : AWARD_PAGES_FALLBACK;
 };
@@ -377,39 +351,6 @@ export const VALUEMARQUEE_FALLBACK = [
   "Best Investment Housing Development",
   "Best Housing Development – WA",
 ];
-
-export const AWARDPAGE_FALLBACK = {
-  key: "kailash",
-  name: "Kailash Group",
-  color: "#0A2540",
-  frame: "16:9",
-  items: [
-    {
-      year: "2025",
-      title: "Best Breakthrough Developer",
-      note: "Kuber Projects won Best Breakthrough Developer at the PropertyGuru Asia Property Awards in 2025.",
-      image: "/award-feather.png",
-    },
-    {
-      year: "2025",
-      title: "Best Housing Development (WA)",
-      note: "Kuber Projects won Best Housing Development (Western Australia) at the PropertyGuru Asia Property Awards in 2025.",
-      image: "/award-feather.png",
-    },
-    {
-      year: "2025",
-      title: "Best Investment Housing Development",
-      note: "Kuber Projects won Best Investment Housing Development at the PropertyGuru Asia Property Awards in 2025.",
-      image: "/award-feather.png",
-    },
-    {
-      year: "2022",
-      title: "NSW Volunteer of the Year",
-      note: "Kailash Lawyers & Consultants received NSW Volunteer of the Year from the NSW Government in 2022.",
-      image: "/award-feather.png",
-    },
-  ],
-};
 
 export const TEAM_MEMBERS_FALLBACK = [
   // Senior Leadership

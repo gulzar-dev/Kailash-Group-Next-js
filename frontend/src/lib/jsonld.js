@@ -1,5 +1,5 @@
 // JSON-LD structured data builders, all URLs sourced from env, NAP sourced from data.js
-import { CONTACT, AWARDS } from "./data";
+import { CONTACT, AWARD_PAGES_FALLBACK, awardSentenceText } from "./data";
 import { SITE_URL } from "./seo";
 
 const LINKEDIN_URL = "https://au.linkedin.com/in/amit-pall-a0236710";
@@ -24,7 +24,7 @@ export const organizationJsonLd = () => ({
   telephone: CONTACT.phoneIntl,
   email: CONTACT.email,
   areaServed: "AU",
-  award: AWARDS.map((a) => a.sentence),
+  award: AWARD_PAGES_FALLBACK.flatMap((co) => (co.items || []).map((item) => awardSentenceText(co.name, item))),
   sameAs: [
     "https://www.kailash.com.au/",
     "https://koalainvest.com.au/",

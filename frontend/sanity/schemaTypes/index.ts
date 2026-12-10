@@ -15,7 +15,6 @@ import contactSection from "./contactSection";
 import marqueeSection from "./marqueeSection";
 import faqItem from "./faqItem";
 import community from "./community";
-import award from "./award";
 import emailTemplate from "./emailTemplate";
 import llmsContent from "./llmsContent";
 import timeline from "./timeline";
@@ -43,7 +42,6 @@ export const sanitySchema = {
     marqueeSection,
     faqItem,
     community,
-    award,
     emailTemplate,
     llmsContent,
     timeline,
