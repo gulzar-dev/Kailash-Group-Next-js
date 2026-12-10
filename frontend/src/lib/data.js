@@ -185,6 +185,7 @@ import {
   LLMSCONTENT_QUERY,
   SEOMETADATA_QUERY,
   AWARDSSECTION_QUERY,
+  ABOUTPAGE_QUERY,
 } from "@/lib/queries";
 
 const toImg = (item) => item.imageUrl || (typeof item.image === "string" ? item.image : "");
@@ -293,6 +294,12 @@ export const getAwardsSection = async () => {
     showcaseImage: data.showcaseImageUrl || (typeof data.showcaseImage === "string" ? data.showcaseImage : ""),
     pageHeroImage: data.pageHeroImageUrl || (typeof data.pageHeroImage === "string" ? data.pageHeroImage : ""),
   };
+};
+
+export const getAboutPage = async () => {
+  const data = await sanityFetch(ABOUTPAGE_QUERY);
+  if (!data) return null;
+  return { ...data, bannerImage: data.bannerImageUrl || (typeof data.bannerImage === "string" ? data.bannerImage : "") };
 };
 
 export const getNavigation = async () => {

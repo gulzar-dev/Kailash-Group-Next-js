@@ -24,6 +24,7 @@ import awardPage from "./awardPage";
 import teamMember from "./teamMember";
 import aboutValue from "./aboutValue";
 import awardsSection from "./awardsSection";
+import aboutPage from "./aboutPage";
 
 export const sanitySchema = {
   types: [
@@ -51,5 +52,6 @@ export const sanitySchema = {
     teamMember,
     aboutValue,
     awardsSection,
+    aboutPage,
   ],
 } satisfies SchemaDefinition;

@@ -285,5 +285,32 @@ export const AWARDSSECTION_QUERY = `
     "pageHeroImageUrl": pageHeroImage.asset->url,
     pageHeroImage,
     pageHeroImageAlt,
+    pageTitle,
+    pageTitleAccent,
+    pageSubtitle,
+    pageCtaTitle,
+    pageCtaSubtitle,
+    pageCtaButtonText,
+    pageCtaButtonLink,
+  }
+`;
+
+export const ABOUTPAGE_QUERY = `
+  *[_type == "aboutPage"] | order(_createdAt desc) [0] {
+    "bannerImageUrl": bannerImage.asset->url,
+    bannerImage,
+    bannerImageAlt,
+    eyebrow,
+    headingMain,
+    headingAccent,
+    seniorTitle,
+    seniorSubtitle,
+    executiveTitle,
+    executiveSubtitle,
+    journeyTitle,
+    ctaTitle,
+    ctaSubtitle,
+    ctaButtonText,
+    ctaButtonLink,
   }
 `;

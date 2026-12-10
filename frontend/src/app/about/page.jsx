@@ -1,6 +1,6 @@
 import { AboutView } from "@/components/AboutView";
 import { buildMetadata } from "@/lib/seo";
-import { getTeamMembers, getAboutValues, getTimeline, getContact, getSeoForPage } from "@/lib/data";
+import { getTeamMembers, getAboutValues, getTimeline, getContact, getSeoForPage, getAboutPage } from "@/lib/data";
 
 export const revalidate = 0;
 
@@ -19,6 +19,7 @@ export default async function AboutPage() {
   const aboutValues = await getAboutValues();
   const timeline = await getTimeline();
   const contact = await getContact();
+  const aboutPage = await getAboutPage();
 
-  return <AboutView teamMembers={teamMembers} aboutValues={aboutValues} timeline={timeline} contact={contact} />;
+  return <AboutView teamMembers={teamMembers} aboutValues={aboutValues} timeline={timeline} contact={contact} aboutPage={aboutPage} />;
 }

@@ -120,20 +120,19 @@ export function AwardsView({ awardPages, contact, awardsSection }) {
             <ArrowLeft size={16} /> Kailash Group
           </Link>
           <h1 className="font-display font-bold text-5xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.08] max-w-4xl">
-            <MaskLines lines={["Awards &"]} />
+            <MaskLines lines={[awardsSection?.pageTitle || "Awards &"]} />
             <span className="reveal-mask block">
               <motion.span
                 className="block italic font-accent text-champagne"
                 initial={{ y: "110%" }} animate={{ y: "0%" }}
                 transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.5 }}
               >
-                Recognition.
+                {awardsSection?.pageTitleAccent || "Recognition."}
               </motion.span>
             </span>
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-white/70 font-light leading-relaxed">
-            Nearly two decades of trust, expertise and community, recognised by
-            juries, peers and the industries we serve across Australia.
+            {awardsSection?.pageSubtitle || "Nearly two decades of trust, expertise and community, recognised by juries, peers and the industries we serve across Australia."}
           </p>
         </div>
       </section>
@@ -291,11 +290,11 @@ export function AwardsView({ awardPages, contact, awardsSection }) {
       <section className="bg-[#0A2540] py-16 md:py-20 text-white">
         <div className="max-w-[1400px] mx-auto px-6 sm:px-12 flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div>
-            <h2 className="font-display font-semibold text-3xl sm:text-4xl">Work with an award-winning team.</h2>
-            <p className="mt-3 text-white/60 font-light">Legal advisor, investment research, and property development, under one roof.</p>
+            <h2 className="font-display font-semibold text-3xl sm:text-4xl">{awardsSection?.pageCtaTitle || "Work with an award-winning team."}</h2>
+            <p className="mt-3 text-white/60 font-light">{awardsSection?.pageCtaSubtitle || "Legal advisor, investment research, and property development, under one roof."}</p>
           </div>
-          <Link href="/#contact" className="inline-flex px-8 py-4 text-sm items-center gap-2 bg-champagne text-[#0A2540] rounded-[10px] font-medium hover:bg-white transition-colors">
-            Reach out to us
+          <Link href={awardsSection?.pageCtaButtonLink || "/#contact"} className="inline-flex px-8 py-4 text-sm items-center gap-2 bg-champagne text-[#0A2540] rounded-[10px] font-medium hover:bg-white transition-colors">
+            {awardsSection?.pageCtaButtonText || "Reach out to us"}
           </Link>
         </div>
       </section>

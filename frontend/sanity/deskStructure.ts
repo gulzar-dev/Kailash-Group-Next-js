@@ -6,11 +6,13 @@ export const structure: StructureResolver = (S) => {
   const documents = (
     type: string,
     title: string,
-    ordering?: { field: string; direction: "asc" | "desc" }[]
+    ordering?: { field: string; direction: "asc" | "desc" }[],
+    docId?: string
   ) => {
     let list = S.documentTypeList(type).title(title);
     if (ordering) list = list.defaultOrdering(ordering);
-    return S.listItem().title(title).child(list);
+    const item = S.listItem().title(title).child(list);
+    return docId ? item.id(docId) : item;
   };
 
   const group = (id: string, title: string, items: ReturnType<typeof documents>[]) =>
@@ -31,7 +33,7 @@ export const structure: StructureResolver = (S) => {
         documents("aboutSection", "About section and founder portrait"),
         documents("timeline", "Journey timeline", [{ field: "year", direction: "asc" }]),
         documents("founderQuote", "Founder quote and photo"),
-        documents("awardsSection", "Awards showcase heading and images"),
+        documents("awardsSection", "Awards showcase heading and images", undefined, "awardsSection-home"),
         documents("communitySection", "Community section heading"),
         documents("community", "Community cards and images", [{ field: "_createdAt", direction: "asc" }]),
         documents("faqSection", "FAQ section heading"),
@@ -41,9 +43,13 @@ export const structure: StructureResolver = (S) => {
       group("companies-services", "Companies", [
         documents("company", "Company pages", [{ field: "slug", direction: "asc" }]),
       ]),
-      group("about-awards", "About and awards pages", [
+      group("about-page", "About page", [
+        documents("aboutPage", "Banner, titles and CTA", undefined, "aboutPage-main"),
         documents("teamMember", "Team members and photos", [{ field: "order", direction: "asc" }]),
         documents("aboutValue", "Values", [{ field: "order", direction: "asc" }]),
+      ]),
+      group("awards-page", "Awards page", [
+        documents("awardsSection", "Awards showcase heading and images", undefined, "awardsSection-page"),
         documents("awardPage", "Awards and certificates", [{ field: "name", direction: "asc" }]),
         documents("award", "Award records", [{ field: "year", direction: "desc" }]),
       ]),

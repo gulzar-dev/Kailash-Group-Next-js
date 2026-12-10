@@ -53,7 +53,7 @@ const Avatar = ({ person, size = "square" }) => {
   );
 };
 
-export function AboutView({ teamMembers, aboutValues, timeline = TIMELINE, contact }) {
+export function AboutView({ teamMembers, aboutValues, timeline = TIMELINE, contact, aboutPage }) {
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const sortedTeam = Array.isArray(teamMembers) && teamMembers.length
@@ -72,15 +72,15 @@ export function AboutView({ teamMembers, aboutValues, timeline = TIMELINE, conta
         <div className="max-w-[1400px] mx-auto px-6 sm:px-12 grid lg:grid-cols-12 gap-10 items-center">
           <Reveal className="lg:col-span-6">
             <div className="relative rounded-3xl overflow-hidden border border-[#D9E1EC] aspect-[4/3] shadow-[0_30px_80px_rgba(10,37,64,0.12)]">
-              <img src="/about-banner.webp" alt="Kailash Group team" className="w-full h-full object-cover" />
+              <img src={aboutPage?.bannerImage || "/about-banner.webp"} alt={aboutPage?.bannerImageAlt || "Kailash Group team"} className="w-full h-full object-cover" />
             </div>
           </Reveal>
           <Reveal delay={0.15} className="lg:col-span-6">
             <div className="text-[11px] tracking-[0.28em] uppercase text-champagne font-semibold mb-3">
-              Our team
+              {aboutPage?.eyebrow || "Our team"}
             </div>
             <h1 className="font-display font-semibold text-2xl sm:text-3xl lg:text-4xl tracking-tight text-[#0A2540] leading-[1.2]">
-              One Group. Three specialisms. <span className="italic font-accent text-champagne">One shared standard.</span>
+              {aboutPage?.headingMain || "One Group. Three specialisms."} <span className="italic font-accent text-champagne">{aboutPage?.headingAccent || "One shared standard."}</span>
             </h1>
             <div className="mt-7 space-y-5">
               {valueList.map((v) => (
@@ -102,10 +102,10 @@ export function AboutView({ teamMembers, aboutValues, timeline = TIMELINE, conta
         <div className="max-w-[1400px] mx-auto px-6 sm:px-12">
           <Reveal className="max-w-2xl mb-14">
             <h2 className="font-display font-semibold text-2xl sm:text-3xl lg:text-4xl tracking-tight text-[#0A2540] leading-[1.1] whitespace-nowrap">
-              Senior Leadership <span className="italic font-accent text-champagne">team.</span>
+              {(() => { const h = aboutPage?.seniorTitle || "Senior Leadership team."; const i = h.lastIndexOf(" "); return i > -1 ? <>{h.slice(0, i + 1)}<span className="italic font-accent text-champagne">{h.slice(i + 1)}</span></> : h; })()}
             </h2>
             <p className="mt-2 text-lg text-[#475569] font-light">
-              The advisors and operators steering Kailash Group's strategy and standards.
+              {aboutPage?.seniorSubtitle || "The advisors and operators steering Kailash Group's strategy and standards."}
             </p>
           </Reveal>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -136,10 +136,10 @@ export function AboutView({ teamMembers, aboutValues, timeline = TIMELINE, conta
         <div className="max-w-[1400px] mx-auto px-6 sm:px-12">
           <Reveal className="max-w-2xl mb-10">
             <h3 className="font-display font-semibold text-2xl sm:text-3xl tracking-tight text-[#0A2540] leading-[1.15]">
-              Executive Leadership <span className="italic font-accent text-champagne">team.</span>
+              {(() => { const h = aboutPage?.executiveTitle || "Executive Leadership team."; const i = h.lastIndexOf(" "); return i > -1 ? <>{h.slice(0, i + 1)}<span className="italic font-accent text-champagne">{h.slice(i + 1)}</span></> : h; })()}
             </h3>
             <p className="mt-3 text-sm text-[#5B6B7F] font-light">
-              The people keeping day-to-day operations running smoothly.
+              {aboutPage?.executiveSubtitle || "The people keeping day-to-day operations running smoothly."}
             </p>
           </Reveal>
           <div className="grid grid-cols-4 gap-3 sm:gap-6">
@@ -169,7 +169,7 @@ export function AboutView({ teamMembers, aboutValues, timeline = TIMELINE, conta
         <div className="max-w-[1400px] mx-auto px-6 sm:px-12">
           <Reveal className="mb-14">
             <h2 className="font-display font-semibold text-4xl sm:text-5xl tracking-tight text-[#0A2540] leading-[1.1]">
-              The <span className="italic font-accent text-champagne">journey.</span>
+              {(() => { const h = aboutPage?.journeyTitle || "The journey."; const i = h.lastIndexOf(" "); return i > -1 ? <>{h.slice(0, i + 1)}<span className="italic font-accent text-champagne">{h.slice(i + 1)}</span></> : h; })()}
             </h2>
           </Reveal>
           <div className="grid md:grid-cols-4 gap-8">
@@ -195,14 +195,14 @@ export function AboutView({ teamMembers, aboutValues, timeline = TIMELINE, conta
         <div className="max-w-[1400px] mx-auto px-6 sm:px-12 flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div>
             <h2 className="font-display font-semibold text-3xl sm:text-4xl leading-[1.15]">
-              Ready to work with a team that means it?
+              {aboutPage?.ctaTitle || "Ready to work with a team that means it?"}
             </h2>
             <p className="mt-3 text-white/60 font-light">
-              Start a conversation with our advisors today.
+              {aboutPage?.ctaSubtitle || "Start a conversation with our advisors today."}
             </p>
           </div>
-          <Link href="/#contact" data-testid="about-get-in-touch" className="inline-flex px-8 py-4 text-sm items-center gap-2 bg-champagne text-[#0A2540] rounded-[10px] font-medium hover:bg-white transition-colors">
-            Get in Touch <ArrowUpRight size={18} />
+          <Link href={aboutPage?.ctaButtonLink || "/#contact"} data-testid="about-get-in-touch" className="inline-flex px-8 py-4 text-sm items-center gap-2 bg-champagne text-[#0A2540] rounded-[10px] font-medium hover:bg-white transition-colors">
+            {aboutPage?.ctaButtonText || "Get in Touch"} <ArrowUpRight size={18} />
           </Link>
         </div>
       </section>
